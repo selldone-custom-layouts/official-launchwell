@@ -4,6 +4,8 @@
   - A mouse or trackpad gets this list: arrows, Home/End, Enter/Space, Esc, Tab and type-ahead work; the list opens
     up when there is no room below, and sits fixed on screen (at most 360 px tall) so a rounded box around the form cannot clip it.
   - A touch screen keeps the phone's own picker (the wheel or sheet people know), styled as the same pill.
+  - The list sits inside the field's <label>: a click in it is prevented, else the label clicks the field and the
+    list opens again right after a choice closed it.
   - A hidden field carries the value under `name`, so the form reads it like any other field.
   options: [{ value, label }] or groups [{ label, options: [{ value, label }] }] (with `grouped`).
 -->
@@ -37,7 +39,7 @@
     >
       <span class="v">{{ current ? current.label : "" }}</span><lw-icon class="chev" name="chev" small />
     </button>
-    <div v-if="open" ref="pop" :class="['lw-sel-pop', { up }]" :style="pos" @mousedown.prevent>
+    <div v-if="open" ref="pop" :class="['lw-sel-pop', { up }]" :style="pos" @click.prevent @mousedown.prevent>
       <ul :id="uid" :aria-label="label || undefined" role="listbox">
         <template v-for="row in rows" :key="row.key">
           <li v-if="row.head" class="gh" role="presentation">{{ row.label }}</li>
