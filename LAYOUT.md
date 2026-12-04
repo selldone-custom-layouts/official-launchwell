@@ -10,7 +10,7 @@
 | Names | `manifest.json` and `selldone-layout.json` from the skin (`package` is permanent after the first upload; the `description` must be right on the FIRST upload, Selldone keeps it) |
 | Dev server | port **9313**, shop `webino-qIxL08p0` (`.env`); `npm run serve` (launch entry `launchwell-layout`) |
 | Skin | Forest, Ocean, Plum, Clay, Graphite (brand `forest`), Bricolage Grotesque over Figtree, radius 24 / 14 px, basket word "cart" |
-| Layout id | (after the first upload) |
+| Layout id | **65** |
 
 ## Home and pages (Launchwell's own: `components/ly/lw/`, `components/ly/home/sections/lw/`, `style/launchwell.scss`)
 
@@ -51,3 +51,4 @@ Contact, FAQ, About, Terms and Privacy draw Launchwell's pages; the cart, checko
 
 | Version | Date | Layout | Deploy | What |
 | --- | --- | --- | --- | --- |
+| 1.0.0 | 4 Dec 2026 | 65 | 916 (extracting false, error null, js_match, css_match) | the lead-gen mockup on the base; prod-check OK at 1440 through launchwell.selldone.shop; not pinned (the coordinator pins) |
