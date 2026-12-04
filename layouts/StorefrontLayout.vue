@@ -155,6 +155,8 @@
         />
         <ly-footer v-else />
       </template>
+      <!-- Launchwell: the quick contact pill (steps aside while a quote form is on screen) and the cart toast -->
+      <lw-quick v-if="$shop" />
 
       <!-- ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆ Basket Indicator ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆ -->
       <!-- Kalio: Selldone's green strip at the foot of a product page is not
@@ -189,6 +191,7 @@
 import LyHeader from "../components/ly/shell/LyHeader.vue";
 import LySplash from "../components/ly/shell/LySplash.vue";
 import LyFooter from "../components/ly/shell/LyFooter.vue";
+import LwQuick from "../components/ly/lw/LwQuick.vue";
 import SStorefrontTopMenu from "@selldone/components-vue/storefront/menu/header/SStorefrontTopMenu.vue";
 import SHeaderSection from "@selldone/components-vue/storefront/header/section/SHeaderSection.vue";
 import TemplateMixin from "@selldone/components-vue/mixin/template/TemplateMixin.ts";
@@ -224,6 +227,7 @@ export default {
     LyHeader,
     LySplash,
     LyFooter,
+    LwQuick,
 
     SStorefrontListingCompareBar: defineAsyncComponent(
       () =>

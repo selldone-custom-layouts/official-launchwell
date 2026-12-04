@@ -62,7 +62,7 @@ export default {
       return this.USER();
     },
     shopTo() {
-      return catalogueRoute({});
+      return catalogueRoute();
     },
   },
   watch: {

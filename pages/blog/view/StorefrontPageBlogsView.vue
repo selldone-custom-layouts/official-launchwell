@@ -11,79 +11,59 @@
 -->
 <template>
   <div class="ly ly-article">
+    <!-- Launchwell's article (lead-gen.html #p-article): centred head (crumbs, title, the post's description, the
+         author and the date), the wide cover, one reading column with the post, Share; then the services the post
+         links to (a case study's "Order the same services") and more posts of the same kind. -->
     <template v-if="article">
-      <ly-pt :crumbs="crumbs" :title="article.title" art="whisk" art2="croissant" cls="art-pt">
-        <p class="art-m">
-          <ly-icon name="cal" /><time v-if="article.created_at" :datetime="article.created_at">{{ fmtDate(article.created_at) }}</time
-          ><template v-if="article.created_at"><span>·</span></template><span>{{ t("ly.rd.journalOf", "{shop} journal", { shop: shopName }) }}</span>
-        </p>
-      </ly-pt>
-      <article :aria-label="article.title" class="artl">
-        <div class="wrap">
-          <figure :class="['art-cov', { 'ly-cov-none': !cover }]">
-            <img v-if="cover" :src="cover" :srcset="coverSrcset" alt="" fetchpriority="high" height="900" sizes="(max-width: 1160px) 96vw, 1080px" width="1600" @error="dropSrcset" />
-            <ly-art v-else name="whisk" wrap="ly-bc-art" />
-          </figure>
-          <div class="art-col">
-            <p v-if="lede" class="art-lead">{{ lede }}</p>
-            <div v-if="body" class="art-body" @click="bodyClick" v-html="body"></div>
-            <ly-sample-tag v-else :text="t('ly.rd.onlySummary', 'Only this post’s summary is in the shop for now.')" />
-
-            <section v-if="products.length" :class="['ap', { one: products.length === 1 }]" aria-labelledby="ap-h">
-              <div class="ap-hd">
-                <div>
-                  <p class="eyebrow">{{ t("ly.rd.named", "Named in this post") }}</p>
-                  <h2 id="ap-h" class="ap-t">{{ t("ly.rd.shopPost", "Shop this post") }}</h2>
-                </div>
-                <button v-if="products.length > 1" :aria-disabled="adding ? 'true' : undefined" class="btn sm" type="button" @click="adding || addAll()">
-                  <ly-icon :name="added ? 'check' : 'bag'" /><span>{{ added ? t("ly.rd.inBag", "In your bag") : t("ly.rd.addAll", "Add all") }}</span>
-                </button>
-              </div>
-              <ul class="ap-l">
-                <li v-for="p in products" :key="p.id" class="apc">
-                  <router-link :to="productTo(p)" aria-hidden="true" class="apc-pl" tabindex="-1"><img :src="productImage(p)" alt="" loading="lazy" /></router-link>
-                  <router-link :to="productTo(p)" class="apc-n">{{ p.title }}</router-link>
-                  <p class="apc-p">
-                    <span class="now money">{{ money(pv(p).now) }}</span><template v-if="pv(p).was">{{ " " }}<s class="was money">{{ money(pv(p).was) }}</s></template>
-                  </p>
-                  <div class="apc-a"><ly-add :label="t('ly.rd.add', 'Add')" :product="p" /></div>
-                </li>
-              </ul>
-            </section>
-
-            <div :aria-label="t('ly.rd.share', 'Share')" class="share" role="group">
-              <span class="share-k">{{ t("ly.rd.share", "Share") }}</span>
-              <button class="btn quiet sm" type="button" @click="copyLink">
-                <ly-icon :name="copied ? 'check' : 'link'" />{{ copied ? t("ly.rd.copied", "Link copied") : t("ly.rd.copy", "Copy link") }}
-              </button>
-              <a :href="mailto" class="btn quiet sm"><ly-icon name="mail" />{{ t("ly.rd.email", "Email") }}</a>
-              <button v-if="canShare" class="btn quiet sm" type="button" @click="shareMore"><ly-icon name="share" />{{ t("ly.rd.more", "More") }}</button>
+      <div class="ly lw-page lw-article">
+        <div class="lw-wrap">
+          <div class="lw-art-h">
+            <nav :aria-label="t('lw.crumbs', 'Breadcrumb')" class="lw-crumbs">
+              <router-link to="/">{{ t('lw.home', 'Home') }}</router-link><span>/</span><router-link :to="journalRoute()">{{ t('lw.nav.blog', 'Blog') }}</router-link
+              ><template v-if="lwIsCase"><span>/</span><router-link :to="{ name: 'LwWork' }">{{ t('lw.ftr.cases', 'Case studies') }}</router-link></template>
+            </nav>
+            <h1 data-shop-text>{{ article.title }}</h1>
+            <p v-if="article.description" class="lw-lead" data-shop-text>{{ article.description }}</p>
+            <div class="byline">
+              <span v-if="lwAuthor" class="av">{{ lwInitials }}</span><span
+                ><template v-if="lwAuthor"><span data-shop-text>{{ lwAuthor }}</span></template
+                ><template v-if="lwAuthor && article.created_at"> · </template
+                ><time v-if="article.created_at" :datetime="article.created_at">{{ fmtDate(article.created_at) }}</time></span
+              >
             </div>
-
-            <div class="auth">
-              <ly-mark />
-              <div>
-                <b>{{ t("ly.rd.journalOf", "{shop} journal", { shop: shopName }) }}</b>
-                <p>{{ counterLine }}</p>
-                <router-link :to="journalRoute()" class="qlink">{{ t("ly.rd.allPosts", "All posts") }}<ly-icon cls="flip-rtl" name="arrow" /></router-link>
-              </div>
-            </div>
-
-            <section aria-labelledby="cm-h" class="cmts">
-              <h2 id="cm-h" class="ap-t">{{ t("ly.rd.comments", "Comments") }}</h2>
-              <s-article-comments :article-id="article.id" :article-user-id="article.user_id" class="ly-comments" is-selldone is-shop>
-                <template v-slot:login>
-                  <ly-empty :text="t('ly.rd.comFirstP', 'Sign in to leave the first comment on this post.')" :title="t('ly.rd.comFirstT', 'No comments yet')" icon="chat">
-                    <template #acts
-                      ><button class="btn sm" type="button" @click="signIn">{{ t("ly.rd.comSignIn", "Sign in to comment") }}</button></template
-                    >
-                  </ly-empty>
-                </template>
-              </s-article-comments>
-            </section>
           </div>
+          <div v-if="cover" class="lw-cover"><img :src="cover" alt="" fetchpriority="high" /></div>
+          <article :aria-label="article.title" class="lw-readcol lw-prose">
+            <div v-if="body" class="art-body" data-shop-text @click="bodyClick" v-html="body"></div>
+            <div :aria-label="t('ly.rd.share', 'Share')" class="lw-share" role="group">
+              <b style="margin-right: 6px">{{ t('ly.rd.share', 'Share') }}</b>
+              <button class="lw-btn ghost sm" type="button" @click="copyLink"><lw-icon :name="copied ? 'check' : 'link'" small />{{ copied ? t('ly.rd.copied', 'Link copied') : t('ly.rd.copy', 'Copy link') }}</button>
+              <router-link :to="journalRoute()" class="lw-btn ghost sm">{{ t('lw.art.more', 'More posts') }}</router-link>
+            </div>
+          </article>
         </div>
-      </article>
+        <section v-if="lwServices.length" class="lw-sec" style="padding-top: 56px">
+          <div class="lw-wrap">
+            <lw-sec-head :eyebrow="lwIsCase ? t('lw.art.svcEyebrow', 'Services in this case study') : t('lw.art.svcEyebrow2', 'Services in this post')" :more="t('lw.more.services', 'All services')" :title="t('lw.art.svcH', 'Order the same services')" :to="{ name: 'LwServices' }" />
+            <lw-fit :count="lwServices.length" :max="3" :min="230">
+              <lw-service-card v-for="p in lwServices" :key="p.id" :product="p" />
+            </lw-fit>
+          </div>
+        </section>
+        <section v-if="lwMore.length" :class="['lw-sec', { pt0: lwServices.length }]" :style="lwServices.length ? '' : 'padding-top: 56px'">
+          <div class="lw-wrap">
+            <lw-sec-head
+              :eyebrow="t('ly.rd.keepReading', 'Keep reading')"
+              :more="lwIsCase ? t('lw.wk.all', 'All case studies') : t('lw.cat.allPosts', 'All posts')"
+              :title="lwIsCase ? t('lw.art.moreCases', 'More case studies') : t('lw.art.morePosts', 'More from the blog')"
+              :to="lwIsCase ? { name: 'LwWork' } : journalRoute()"
+            />
+            <lw-fit :count="lwMore.length" :max="3" :min="290">
+              <lw-post-card v-for="p in lwMore" :key="p.id" :post="p" />
+            </lw-fit>
+          </div>
+        </section>
+      </div>
     </template>
 
     <template v-else-if="busy">
@@ -106,17 +86,6 @@
       </section>
     </template>
 
-    <section v-if="more.length" aria-labelledby="mp-h" class="sec-s more-p">
-      <div class="wrap">
-        <header class="sec-hd sm">
-          <p class="eyebrow">{{ t("ly.rd.keepReading", "Keep reading") }}</p>
-          <h2 id="mp-h" class="h2">{{ t("ly.rd.moreH", "More from the journal") }}</h2>
-        </header>
-        <div class="bgrid">
-          <ly-post v-for="b in more" :key="b.id" :post="b" />
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 
@@ -125,6 +94,12 @@ import SArticleComments from "@selldone/components-vue/article/comment/SArticleC
 import { EventBus } from "@selldone/components-vue/utils/events/EventBus.ts";
 import { StorefrontSeo } from "../../../helpers/StorefrontSeo";
 import LyIcon from "@app-storefront/components/ly/LyIcon.vue";
+import LwIcon from "@app-storefront/components/ly/lw/LwIcon.vue";
+import LwFit from "@app-storefront/components/ly/lw/LwFit.vue";
+import LwSecHead from "@app-storefront/components/ly/lw/LwSecHead.vue";
+import LwServiceCard from "@app-storefront/components/ly/lw/LwServiceCard.vue";
+import LwPostCard from "@app-storefront/components/ly/lw/LwPostCard.vue";
+import { isCase as lwCaseOf, posts as lwPosts, serviceIdsIn } from "@app-storefront/components/ly/lw/lw";
 import LyArt from "@app-storefront/components/ly/LyArt.vue";
 import LyAdd from "@app-storefront/components/ly/LyAdd.vue";
 import LyPost from "@app-storefront/components/ly/read/LyPost.vue";
@@ -152,10 +127,11 @@ function linkedIds(html: string): number[] {
 
 export default {
   name: "StorefrontPageBlogsView",
-  components: { SArticleComments, LyIcon, LyArt, LyAdd, LyPost, LyPt, LyEmpty, LyMark, LySampleTag },
+  components: { LwIcon, LwFit, LwSecHead, LwServiceCard, LwPostCard, SArticleComments, LyIcon, LyArt, LyAdd, LyPost, LyPt, LyEmpty, LyMark, LySampleTag },
   inject: ["$shop"],
 
   data: () => ({
+    lwAll: [] as any[],
     article: null as any,
     busy: false,
     more: [] as any[],
@@ -168,6 +144,31 @@ export default {
   }),
 
   computed: {
+    lwIsCase() {
+      return !!this.article && lwCaseOf(this.article);
+    },
+    lwAuthor() {
+      return this.article?.user?.name || "";
+    },
+    lwInitials() {
+      return this.lwAuthor.split(/\s+/).filter(Boolean).slice(0, 2).map((w: string) => w[0].toUpperCase()).join("");
+    },
+    /* the services the post links to, in its order (up to three) */
+    lwServices() {
+      if (!this.article) return [];
+      const byId = new Map(this.ly.products.map((p: any) => [p.id, p]));
+      const list = serviceIdsIn(this.article.body).map((id) => byId.get(id)).filter(Boolean);
+      return list.slice(0, 3);
+    },
+    /* more posts of the same kind (case studies after a case study), never this one; a full row */
+    lwMore() {
+      const me = this.article?.parent_id || this.article?.id;
+      const others = this.lwAll.filter((p: any) => (p.parent_id || p.id) !== me && p.id !== this.article?.id);
+      const same = others.filter((p: any) => lwCaseOf(p) === this.lwIsCase);
+      const pool = same.length >= 2 ? same : others;
+      const n = pool.length >= 3 ? 3 : pool.length;
+      return pool.slice(0, n);
+    },
     blogId() {
       return this.$route.params.blog_id;
     },
@@ -239,6 +240,7 @@ export default {
   created() {
     loadDm();
     this.load();
+    lwPosts().then((l) => (this.lwAll = l));
   },
 
   methods: {

@@ -280,10 +280,13 @@ const RESIZER = "https://kalio.selldone.shop/img";
 const RESIZED = [256, 384, 512, 768];
 
 export function photoSrcset(full: string | null, thumb: string | null = null): string | null {
-  if (!full || !full.startsWith("https://cdn.selldone.com/")) return null;
-  const list = thumb ? [`${thumb} 128w`] : [];
-  for (const w of RESIZED) list.push(`${RESIZER}?u=${encodeURIComponent(full)}&w=${w} ${w}w`);
-  return list.join(", ");
+  /* Atelier: the resizer answered a 320 px picture for every width asked (4 Dec 2026: soft photos on cards), so
+     every photo is the shop's own full image (1600 px service photos). */
+  void full;
+  void thumb;
+  void RESIZER;
+  void RESIZED;
+  return null;
 }
 
 /** The srcset of a product's main photo (or a variant's own picture). */

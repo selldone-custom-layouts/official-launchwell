@@ -396,6 +396,18 @@ const routes: IVueRoute[] = [
         },
       },
 
+      // Launchwell: every service with its area tabs and the care plans; the case studies
+      {
+        path: "services",
+        name: "LwServices",
+        component: () => import("../components/ly/lw/pages/LwServicesPage.vue"),
+      },
+      {
+        path: "work",
+        name: "LwWork",
+        component: () => import("../components/ly/lw/pages/LwWorkPage.vue"),
+      },
+
       // ▶ ▶ ⬬⬬⬬⬬⬬⬬⬬⬬ Category ⬬⬬⬬⬬⬬⬬⬬⬬
       {
         path: ":category_name-category",
@@ -1073,6 +1085,20 @@ const router = createRouter({
   history: createWebHistory(SHOP_PREFIX_ADDRESS /*process.env.BASE_URL*/),
 
   routes: routes as RouteRecordRaw[],
+
+  /* Launchwell (as Atelier, owner 4 Dec 2026): every forward navigation starts at the top of the new page; back
+     and forward restore the saved position; a #hash scrolls to its anchor; in-place changes on the same page
+     (only the query changes: a filter, a sort, an area tab) keep the position, except a new page of results. */
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return new Promise((resolve) => setTimeout(() => resolve(savedPosition), 60));
+    if (to.hash) return { el: to.hash, top: 110, behavior: "smooth" };
+    const q = (r: any) => Object.keys(r.query || {}).length;
+    const samePlace = to.path === from.path && JSON.stringify(to.params) === JSON.stringify(from.params);
+    if (samePlace && to.name === "LwServices") return false; /* an area tab */
+    if (samePlace && q(to) && q(from) && String(to.query.page || "") === String(from.query.page || "")) return false;
+    if (samePlace && !q(to) && !q(from)) return false;
+    return { top: 0, left: 0 };
+  },
 });
 
 router.beforeEach((to, from, next) => {

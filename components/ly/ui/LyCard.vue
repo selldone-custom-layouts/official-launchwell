@@ -18,7 +18,7 @@
           decoding="async"
           draggable="false"
           height="640"
-          sizes="(max-width: 760px) 40vw, 200px"
+          sizes="(max-width: 760px) 50vw, 320px"
           width="640"
           @error="dropSrcset"
         />

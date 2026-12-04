@@ -12,10 +12,26 @@
 | Skin | Forest, Ocean, Plum, Clay, Graphite (brand `forest`), Bricolage Grotesque over Figtree, radius 24 / 14 px, basket word "cart" |
 | Layout id | (after the first upload) |
 
-## Home
+## Home and pages (Launchwell's own: `components/ly/lw/`, `components/ly/home/sections/lw/`, `style/launchwell.scss`)
 
-1. **hero** (split): The shop's name and line on the left; the counter photo bleeding to the right edge of the frame, a framed inset across the seam with the best seller, the three most-ordered collections set large on the photo's dark corner (from Pralino).
-2. **about** (story, tint band): The story, the photo and the links, centred, without the numbers (pair it with counters; Domino's About).
+Ported from the approved mockup `mockups/lead-gen.html` (light and dark, Bricolage Grotesque over Figtree, the brand green
+and the orange action colour). Live data only:
+
+| Part | What it reads |
+| --- | --- |
+| Contact bar, quick-contact pill / phone bar, Call buttons | the shop's phone and email (`shop.info`); each hides without a value, the bar hides when both are missing; the pill steps aside while a quote form is on screen and is hidden on the cart, checkout and Contact |
+| Quote forms (hero, closing band, Contact) | Selldone's storefront contact call (`POST_CONTACT_US_FORM`, category `Advisor`: Selldone accepts only Advisor, Financial and Technical); the area, the service and the budget go into the message; success and error states |
+| Services from $X | the lowest final price of the one-off services (subscriptions and monthly units left out) |
+| Area tabs, service cards | the categories (the shop's order, else creation order) and the services: price, saving, unit, Delivery time / Revisions / Support specs, slots from stock (Fully booked at 0), Start project = the real add to cart, Get a quote = Contact `?s=<id>` |
+| Most popular | only a Selldone badge on the product |
+| Reviews | real product reviews (the rated services' comments); hidden without any |
+| Care plans toggle | only when every recurring service has real Monthly and Yearly subscription prices; Save X% from those two prices (dev check: `/services?lwMockSubs=1`, dev server only) |
+| Case studies, blog | the blog's own posts (Selldone's demo posts hidden); a post's services from its `/product/<id>` links |
+| FAQ, About, Terms, Privacy | the shop's FAQ and profile pages |
+
+Routes added: `/services` (LwServices) and `/work` (LwWork). A category, a plain search, a service, the blog, a post,
+Contact, FAQ, About, Terms and Privacy draw Launchwell's pages; the cart, checkout, orders and account are the base's
+(with the Atelier Layout's service-order fixes).
 
 ## Photos
 

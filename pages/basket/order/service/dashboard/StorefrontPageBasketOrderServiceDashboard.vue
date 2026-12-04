@@ -14,14 +14,12 @@
 
 <template xmlns:v-slot="http://www.w3.org/1999/XSL/Transform">
   <div>
-    <v-toolbar color="transparent" flat class="text-start">
+    <v-toolbar color="transparent" flat class="text-start at-od-bar">
       <v-toolbar-title class="body-title">
         <router-link
           :to="{ name: window.$storefront.routes.HISTORY_ORDERS_SERVICE }"
-          class="text-uppercase"
         >
-          <img :src="orderType.image" class="me-1" height="20" width="20" />
-          {{ $t("global.commons.orders_list") }}
+          {{ t("at.od.allOrders", "All orders") }}
         </router-link>
 
         <!-- 🎗️ Created by a subscription basket -->
@@ -54,7 +52,8 @@
     </v-toolbar>
     <v-container class="px-0">
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ Status ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
-      <s-order-delivery-state v-if="basket" :basket="basket" />
+      <!-- Atelier: service words for the progress, not Selldone's delivery bar -->
+      <at-service-steps v-if="basket" :basket="basket" />
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ Chat ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
 
@@ -68,10 +67,7 @@
         @request:refresh="$emit('request:refresh')"
       ></s-shop-customer-order-payment-widget>
 
-      <s-shop-customer-delivery-info-widget
-        v-if="basket"
-        :basket="basket"
-      ></s-shop-customer-delivery-info-widget>
+      <!-- Atelier: a service order has no delivery, so no address or map card (the owner, 3 Dec 2026) -->
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ List > Items ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
       <s-shop-basket-items-list
@@ -81,7 +77,8 @@
       />
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ Service > Tasks ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
-      <s-shop-service-tasks :basket="basket" :items="basket.items">
+      <!-- Only the lines Selldone can draw (a service line without preferences or outputs threw "reading 'tasks'") -->
+      <s-shop-service-tasks v-if="taskItems.length" :basket="basket" :items="taskItems">
       </s-shop-service-tasks>
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ List > Return Requests ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
@@ -100,11 +97,14 @@ import SShopCustomerDeliveryInfoWidget from "@selldone/components-vue/storefront
 import SShopServiceTasks from "@selldone/components-vue/storefront/product/service/SShopServiceTasks.vue";
 import SShopShareOrderButton from "@selldone/components-vue/storefront/order/share-order/SShopShareOrderButton.vue";
 import { ProductType } from "@selldone/core-js/enums/product/ProductType";
+import AtServiceSteps from "../../../../../components/ly/order/AtServiceSteps.vue";
+import { t } from "../../../../../components/kalio/i18n/kalio-i18n";
 import KalioOrderChat from "../../../../../components/kalio/order/KalioOrderChat.vue";
 
 export default {
   name: "StorefrontPageBasketOrderServiceDashboard",
   components: {
+    AtServiceSteps,
     KalioOrderChat,
     SShopShareOrderButton,
     SShopServiceTasks,
@@ -134,9 +134,12 @@ export default {
     shop() {
       return this.getShop();
     },
+    taskItems() {
+      return (this.basket?.items || []).filter((it) => it && it.preferences && (it.service_item || it.product?.outputs));
+    },
   },
   created() {},
-  methods: {},
+  methods: { t },
 };
 </script>
 

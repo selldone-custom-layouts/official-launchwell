@@ -26,20 +26,15 @@
   -->
   <div class="ly ly-pdp s--product">
     <slot name="header" :center="true"></slot>
-    <ly-pt :crumbs="crumbs" :label="t('ly.pt.crumbs', 'Breadcrumb')" cls="slim" />
-
-    <ly-product-overview v-if="product" :key="product.id" can-buy show-cover @reviews="$refs.tabs?.open('rev')" />
+    <!-- Launchwell: the service page (lead-gen.html #p-service) -->
+    <lw-product v-if="product" :key="product.id" :product="product" />
     <section v-else aria-hidden="true" class="pd ly-pd-skel">
       <div class="wrap pd-in">
         <div class="pd-gal"><div class="pd-main"></div></div>
         <div class="pd-buy"><i class="-a"></i><i class="-b"></i><i class="-c"></i><i class="-d"></i><i class="-e"></i></div>
       </div>
     </section>
-
     <template v-if="product">
-      <ly-product-tabs ref="tabs" :product="product" />
-      <ly-together :product="product" :variant="current_variant" />
-
       <div class="wrap ly-pd-sd">
         <s-product-offers class="s--product-section"></s-product-offers>
         <s-product-includes></s-product-includes>
@@ -48,17 +43,6 @@
       </div>
       <s-product-landing></s-product-landing>
 
-      <section v-if="more.length" aria-labelledby="more-h" class="sec-s more">
-        <div class="wrap">
-          <header class="sec-hd sm">
-            <p class="eyebrow">{{ t("ly.pd.moreEyebrow", "From the same counter") }}</p>
-            <h2 id="more-h" class="h2">{{ t("ly.pd.moreH", "More {name}", { name: catTitle(cat) }) }}</h2>
-          </header>
-          <div class="grid six">
-            <ly-card v-for="p in more" :key="p.id" :product="p" no-cat />
-          </div>
-        </div>
-      </section>
     </template>
   </div>
 </template>
@@ -66,6 +50,7 @@
 <script lang="ts">
 import NotificationService from "@selldone/components-vue/plugins/notification/NotificationService.ts";
 import LyPt from "../../components/ly/ui/LyPt.vue";
+import LwProduct from "../../components/ly/lw/pages/LwProduct.vue";
 import LyCard from "../../components/ly/ui/LyCard.vue";
 import LyProductOverview from "../../components/ly/product/LyProductOverview.vue";
 import LyProductTabs from "../../components/ly/product/LyProductTabs.vue";
@@ -93,6 +78,7 @@ export default {
   props: {},
   components: {
     LyPt,
+    LwProduct,
     LyCard,
     LyProductOverview,
     LyProductTabs,

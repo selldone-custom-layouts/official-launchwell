@@ -13,115 +13,8 @@
   the form.
 -->
 <template>
-  <div class="ly ly-contact">
-    <ly-pt :crumbs="[{ label: t('ly.rd.contact', 'Contact') }]" :lead="lede" :title="t('ly.rd.contactT', 'Contact {shop}', { shop: name })" art="cupcake" art2="cookie" />
-
-    <section :aria-label="t('ly.rd.waysAria', 'Ways to reach {shop}', { shop: name })" class="ct-info">
-      <div class="wrap ci">
-        <article v-if="f.address" class="ci-c">
-          <ly-art cls="ci-ic" name="cake" />
-          <h2 class="ci-t">{{ t("ly.rd.visit", "Visit") }}</h2>
-          <p>
-            <bdi>{{ street }}</bdi><br /><bdi>{{ cityLine }}</bdi>
-          </p>
-          <p v-if="f.pickupNote" class="ci-s">{{ f.pickupNote }}</p>
-        </article>
-        <article v-if="f.phone || f.email" class="ci-c">
-          <ly-art cls="ci-ic" name="cupcake" />
-          <h2 class="ci-t">{{ f.phone && f.email ? t("ly.rd.callWrite", "Call or write") : f.phone ? t("ly.rd.call", "Call") : t("ly.rd.write", "Write") }}</h2>
-          <p v-if="f.phone">
-            <a :href="tel" class="ci-big" dir="ltr">{{ f.phone }}</a>
-          </p>
-          <p v-if="f.email">
-            <a :href="'mailto:' + f.email">{{ f.email }}</a>
-          </p>
-        </article>
-        <article v-if="open || f.days.length" class="ci-c">
-          <ly-art cls="ci-ic" name="croissant" />
-          <h2 class="ci-t">{{ t("ly.rd.hours", "Hours") }}</h2>
-          <p v-if="open">{{ open }}</p>
-          <ul v-if="f.days.length" :aria-label="t('ly.rd.openDays', 'Open days')" class="days">
-            <li v-for="d in f.days" :key="d">{{ dayShort(d) }}</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section aria-labelledby="ct-h" class="sec-s ct-main">
-      <div class="wrap">
-        <header class="sec-hd">
-          <p class="eyebrow">{{ t("ly.rd.writeTo", "Write to the bakery") }}</p>
-          <h2 id="ct-h" class="h2">{{ t("ly.rd.sendH", "Send {shop} a message", { shop: name }) }}</h2>
-        </header>
-        <div class="ct-g">
-          <div class="ct-map">
-            <div class="ct-mbox"><ly-map :line="street" :location="f.location" :title="name" /></div>
-            <p v-if="street" class="ct-cap">
-              <ly-icon name="pin" /><span
-                ><b><bdi>{{ street }}</bdi></b
-                ><template v-if="capNote">{{ " · " + capNote }}</template></span
-              >
-            </p>
-          </div>
-          <form class="ct-f" novalidate @submit.prevent="send">
-            <div v-if="own" class="art-body ly-own" v-html="ownHtml"></div>
-            <template v-if="!sent">
-              <div class="g2">
-                <div :class="['fld', { bad: !!errs.name }]">
-                  <label class="fl" for="ct-n">{{ t("ly.rd.fName", "Name") }}</label>
-                  <input id="ct-n" v-model.trim="form.name" autocomplete="name" class="inp" name="name" />
-                  <span class="err">{{ errs.name }}</span>
-                </div>
-                <div :class="['fld', { bad: !!errs.email }]">
-                  <label class="fl" for="ct-e">{{ t("ly.rd.fEmail", "Email") }}</label>
-                  <input id="ct-e" v-model.trim="form.email" autocomplete="email" class="inp" name="email" type="email" />
-                  <span class="err">{{ errs.email }}</span>
-                </div>
-              </div>
-              <div :class="['fld', { bad: !!errs.message }]">
-                <label class="fl" for="ct-m">{{ t("ly.rd.fMessage", "Message") }}</label>
-                <textarea id="ct-m" v-model="form.message" :placeholder="t('ly.rd.fMessagePh', 'A question about an order, an allergen, a larger order for a group…')" class="inp" name="message" rows="6"></textarea>
-                <span class="err">{{ errs.message }}</span>
-              </div>
-              <p v-if="failed" class="ly-fail" role="alert"><ly-icon name="info" />{{ failed }}</p>
-              <div class="ct-a">
-                <button :aria-disabled="busy ? 'true' : undefined" class="btn" type="submit">{{ t("ly.rd.send", "Send") }}<ly-icon cls="flip-rtl" name="send" /></button>
-                <p v-if="f.phone" class="ct-n">
-                  {{ t("ly.rd.orCall", "Or call") }} <a :href="tel" dir="ltr">{{ f.phone }}</a>
-                </p>
-              </div>
-            </template>
-            <div v-else class="ct-ok" role="status">
-              <span class="em-ic sm"><ly-icon name="check" /></span>
-              <div>
-                <b>{{ t("ly.rd.sentT", "Message sent") }}</b>
-                <p>{{ t("ly.rd.sentP", "The bakery replies at the email you gave.") }}</p>
-                <button class="qlink" type="button" @click="sent = false">{{ t("ly.rd.another", "Send another message") }}</button>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="cf-h" class="sec-s ct-faq">
-      <div class="wrap">
-        <div class="cf">
-          <div>
-            <p class="eyebrow">{{ t("ly.rd.before", "Before you write") }}</p>
-            <h2 id="cf-h" class="h3x">{{ t("ly.rd.answered", "Most questions are answered here") }}</h2>
-          </div>
-          <ul class="cf-l">
-            <li v-for="q in topics" :key="q">
-              <router-link :to="faqTo" class="cf-a"
-                ><span>{{ q }}</span><ly-icon cls="flip-rtl" name="arrow"
-              /></router-link>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </div>
+  <!-- Launchwell: Contact with the quote form (lead-gen.html #p-contact) -->
+  <lw-contact-page />
 </template>
 
 <script lang="ts">
@@ -129,13 +22,14 @@ import LyIcon from "@app-storefront/components/ly/LyIcon.vue";
 import LyArt from "@app-storefront/components/ly/LyArt.vue";
 import LyPt from "@app-storefront/components/ly/ui/LyPt.vue";
 import LyMap from "@app-storefront/components/ly/read/LyMap.vue";
+import LwContactPage from "@app-storefront/components/ly/lw/pages/LwContactPage.vue";
 import { openLine as openWords, shopFacts } from "@app-storefront/components/ly/ly";
 import { cityLine, ownText, shopName, shopProfile, streetOf } from "@app-storefront/components/ly/read/rd";
 import { t } from "@app-storefront/components/kalio/i18n/kalio-i18n";
 
 export default {
   name: "StorefrontPageOfficialContactUs",
-  components: { LyIcon, LyArt, LyPt, LyMap },
+  components: { LwContactPage, LyIcon, LyArt, LyPt, LyMap },
   inject: ["$shop"],
 
   data: () => ({

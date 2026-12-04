@@ -21,7 +21,7 @@
   be opened says why and where to go. Fetching the order is Selldone's.
 -->
 <template>
-  <div class="ly ly-order">
+  <div :class="['ly', 'ly-order', { 'is-service': basket && basket.type === 'SERVICE' }]">
     <ly-pt :crumbs="crumbs" :lead="lead" :title="title" art="whisk" art2="cupcake" cls="compact" />
     <section v-if="!basket" :aria-label="title" class="sec-s">
       <div class="wrap">
@@ -46,8 +46,9 @@
     <router-view v-else-if="isPhysical" :basket="basket" @request:refresh="fetchOrderInfo()" />
     <section v-else :aria-label="title" class="sec-s">
       <div class="wrap ly-od-other">
+        <!-- Atelier: a service order draws its own progress (AtServiceSteps), so no second bar -->
         <s-order-delivery-status-stepper
-          v-if="orders_states"
+          v-if="orders_states && basket.type !== 'SERVICE'"
           :has-subscription="isSubscription"
           :is-subscribed="isSubscription && basket.status === 'Payed'"
           :state="basket.delivery_state"

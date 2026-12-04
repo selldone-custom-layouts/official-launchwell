@@ -61,40 +61,39 @@ export const ICONS: Record<string, string> = {
   tag: '<path d="M3.8 12.6V4.8a1 1 0 0 1 1-1h7.8l7.6 7.6a1 1 0 0 1 0 1.4l-7.8 7.8a1 1 0 0 1-1.4 0z"/><circle cx="8.3" cy="8.3" r="1.4"/>',
 };
 
+/* Atelier: the base's seven art names draw a web studio's line art (browser window, code brackets, rocket, grid,
+   chart, cursor, gear); the names stay, so every base page that asks for "croissant" gets the browser window. */
+const BROWSER =
+  '<rect x="14" y="24" width="92" height="72" rx="8"/><path d="M14 40h92"/><circle cx="24" cy="32" r="2.5"/><circle cx="32" cy="32" r="2.5"/><circle cx="40" cy="32" r="2.5"/>' +
+  '<path d="M26 54h36M26 64h24"/><rect x="68" y="50" width="26" height="34" rx="4"/><path d="M26 78h30"/>';
+const CODE = '<path d="M42 36 18 60l24 24M78 36l24 24-24 24M68 28 52 92"/>';
+const ROCKET =
+  '<path d="M60 14c16 12 22 32 18 54H42c-4-22 2-42 18-54z"/><circle cx="60" cy="44" r="8"/>' +
+  '<path d="M42 68 28 82l2-18 12-8M78 68l14 14-2-18-12-8M50 76c0 12 4 20 10 28 6-8 10-16 10-28"/>';
+const GRID = '<rect x="16" y="18" width="38" height="38" rx="6"/><rect x="66" y="18" width="38" height="24" rx="6"/><rect x="66" y="52" width="38" height="50" rx="6"/><rect x="16" y="66" width="38" height="36" rx="6"/>';
+const CHART = '<path d="M16 102h90M16 102V18"/><rect x="28" y="66" width="14" height="28" rx="3"/><rect x="52" y="50" width="14" height="44" rx="3"/><rect x="76" y="30" width="14" height="64" rx="3"/><path d="M26 52 50 36l20 8 26-22M88 22h8v8"/>';
+const CURSOR = '<path d="M34 20v70l18-16 12 28 12-6-12-26h24z"/><path d="M84 30l8-8M90 46h10M70 22V12"/>';
+const GEAR =
+  '<circle cx="60" cy="60" r="14"/><path d="M60 18v12M60 90v12M18 60h12M90 60h12M30 30l9 9M81 81l9 9M30 90l9-9M81 39l9-9"/>' +
+  '<circle cx="60" cy="60" r="30"/>';
+const PLUG = '<path d="M44 18v22M76 18v22M34 40h52v14c0 16-12 28-26 28S34 70 34 54z"/><path d="M60 82v22"/>';
+
 export const ART: Record<string, string> = {
-  croissant:
-    '<path d="M10 80c2-14 13-24 25-27 6-12 16-19 25-19s19 7 25 19c12 3 23 13 25 27-6 4-14 4-20-2-2 8-8 12-14 12-4 6-10 9-16 9s-12-3-16-9c-6 0-12-4-14-12-6 6-14 6-20 2z"/>' +
-    '<path d="M35 53c5 8 7 18 5 28M60 34c2 12 2 31 0 47M85 53c-5 8-7 18-5 28"/>' +
-    '<path d="M24 66c3 2 6 3 9 3M96 66c-3 2-6 3-9 3"/>',
-  macaron:
-    '<path d="M18 49c0-14 19-24 42-24s42 10 42 24c0 6-19 10-42 10S18 55 18 49z"/>' +
-    '<path d="M20 59c4 4 6 4 8 0s6-4 8 0 6 4 8 0 6-4 8 0 6 4 8 0 6-4 8 0 6 4 8 0 6-4 8 0 6 4 8 0 6-4 8 0"/>' +
-    '<path d="M18 69c0 14 19 24 42 24s42-10 42-24c0-4-19-8-42-8s-42 4-42 8z"/>' +
-    '<path d="M34 38c6-4 14-6 22-6"/>',
-  cupcake:
-    '<path d="M32 66h56l-7 36H39z"/>' +
-    '<path d="M46 66l2 36M60 66v36M74 66l-2 36"/>' +
-    '<path d="M28 66c-7-2-8-12-1-15-3-9 6-16 14-13 1-10 13-14 20-8 7-7 20-2 20 8 9-3 17 5 13 14 7 4 5 13-2 14z"/>' +
-    '<path d="M44 46c6-4 14-4 20 0M52 35c4-3 10-3 14 0"/>' +
-    '<circle cx="62" cy="21" r="5"/><path d="M63 16c1-5 5-8 10-8"/>',
-  cake:
-    '<path d="M22 62c0-8 17-13 38-13s38 5 38 13v30c0 7-17 12-38 12s-38-5-38-12z"/>' +
-    '<path d="M22 70c3 6 7 6 9 0 2 8 8 8 10 1 3 7 9 7 11 0 3 6 9 6 11-1 2 7 8 7 11 1 3 6 8 5 10-1 2 6 7 6 9 0"/>' +
-    '<path d="M22 84c17 6 59 6 76 0"/>' +
-    '<circle cx="46" cy="43" r="5"/><circle cx="74" cy="43" r="5"/><path d="M47 38c1-5 4-8 8-9M75 38c1-5 4-8 8-9"/>' +
-    '<path d="M14 104h92"/>',
-  tart:
-    '<path d="M14 62c0-9 21-16 46-16s46 7 46 16-21 16-46 16-46-7-46-16z"/>' +
-    '<path d="M14 62v9c0 9 21 16 46 16s46-7 46-16v-9"/>' +
-    '<path d="M22 72v6M32 76v6M44 78v7M56 79v7M68 79v7M80 77v7M92 74v6M100 70v5"/>' +
-    '<circle cx="44" cy="60" r="6"/><circle cx="60" cy="56" r="6"/><circle cx="76" cy="60" r="6"/><circle cx="60" cy="67" r="4"/>',
-  cookie:
-    '<path d="M60 22c22 0 38 16 38 38S82 98 60 98 22 82 22 60c0-8 3-16 8-22 2 4 7 6 11 4-2-6 1-12 6-14 2-4 7-6 13-6z"/>' +
-    '<path d="M48 50l4 3M70 44l3 4M77 68l4 2M52 77l3 4M38 64l3 3M63 62l2 4M84 52l2 3"/>',
-  whisk:
-    '<path d="M60 12v30"/><path d="M56 12h8"/>' +
-    '<path d="M60 42c-16 10-22 30-14 48 5 10 23 10 28 0 8-18 2-38-14-48z"/>' +
-    '<path d="M60 42c-7 12-9 30-5 50M60 42c7 12 9 30 5 50M60 42v52"/>',
+  browser: BROWSER,
+  code: CODE,
+  rocket: ROCKET,
+  grid: GRID,
+  chart: CHART,
+  cursor: CURSOR,
+  gear: GEAR,
+  plug: PLUG,
+  croissant: BROWSER,
+  macaron: CODE,
+  cupcake: ROCKET,
+  cake: GRID,
+  tart: CHART,
+  cookie: CURSOR,
+  whisk: GEAR,
   clock:
     '<circle cx="60" cy="66" r="34"/><circle cx="60" cy="66" r="27"/>' +
     '<path d="M60 48v18l12 8M53 26h14M60 26v6M84 38l5-5"/>',
@@ -102,8 +101,5 @@ export const ART: Record<string, string> = {
     '<rect x="12" y="38" width="78" height="44" rx="4"/><circle cx="51" cy="60" r="11"/>' +
     '<path d="M22 48v24M80 48v24"/>' +
     '<circle cx="94" cy="84" r="15"/><circle cx="94" cy="84" r="9"/>',
-  awning:
-    '<path d="M18 46 26 24h68l8 22z"/>' +
-    '<path d="M18 46c0 6 4 10 10 10s10-4 10-10c0 6 4 10 11 10s11-4 11-10c0 6 4 10 11 10s11-4 11-10c0 6 4 10 10 10s10-4 10-10"/>' +
-    '<path d="M26 56v42h68V56M50 98V74h20v24M40 24l-5 22M60 24v22M80 24l5 22M16 98h88"/>',
+  awning: BROWSER,
 };

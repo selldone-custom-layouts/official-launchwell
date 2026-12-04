@@ -247,6 +247,14 @@ export function wayIconOf(type: string): string {
 
 /** The payment way in the Layout's words: cash on delivery from the gateway's own flag (Selldone sends its English
     name in every language), else the gateway's own name. */
+/** The way to pay, said to the buyer in the Layout's words, from the gateway's kind. */
+export function payNote(g: any): string {
+  if (!g) return "";
+  if (g.cod || g.type === "cod") return t("at.pay.cod", "Pay after the kickoff call. Nothing is charged online.");
+  if (g.dir || g.type === "dir") return t("at.pay.dir", "Pay by bank transfer: the account details come with your order, and you upload the receipt on the order page.");
+  return t("at.pay.online", "Pay securely online at checkout.");
+}
+
 export function payName(g: any): string {
   if (!g) return "";
   return g.cod ? t("ly.pay.cod", "Cash on delivery") : g.name || "";
@@ -314,7 +322,9 @@ const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 export function shopFacts(shop: any): ShopFacts {
   const ready = !!shop?.info;
   const info = shop?.info || {};
-  const ways = deliveryWays(shop);
+  /* Atelier: a shop that sells only services (no physical product) has no delivery to talk about */
+  const serviceOnly = ly.products.length > 0 && ly.products.every((p: any) => p?.type === "SERVICE");
+  const ways = serviceOnly ? [] : deliveryWays(shop);
   const pickup = ways.find((w) => w.pickup) || null;
   const point = pickup?.pickups?.[0] || null;
   const note = String(point?.message || "");
@@ -342,7 +352,9 @@ export function shopFacts(shop: any): ShopFacts {
     pickup,
     pickupPoint: point,
     pickupNote: note,
-    gateway: g ? { name: g.name || "", description: g.description || "", cod: !!(g.cod || g.type === "cod") } : null,
+    /* Atelier: the gateway described in the Layout's own words for the buyer (a gateway's own description is often
+       written for the merchant: "the buyer transfers the amount to your bank account") */
+    gateway: g ? { name: g.name || "", description: payNote(g), cod: !!(g.cod || g.type === "cod") } : null,
     gateways: gws,
   };
 }

@@ -305,7 +305,7 @@
                     <span class="em-ic sm"><ly-icon name="pin" /></span
                     ><span
                       ><b>{{ no_map ? t("ly.co.addAddress", "Add your address") : t("ly.co.addOnMap", "Add on the map") }}</b
-                      ><small>{{ no_map ? t("ly.co.addAddressP", "The receiver, the street and the city") : t("ly.co.addOnMapP", "Search a street or drop the pin at your door") }}</small></span
+                      ><small>{{ isService ? t("at.co.serviceAddrP", "Your business address, for the order and the invoice") : no_map ? t("ly.co.addAddressP", "The receiver, the street and the city") : t("ly.co.addOnMapP", "Search a street or drop the pin at your door") }}</small></span
                     ><ly-icon name="arrow" />
                   </button>
                   <p v-if="nx_touched.address" class="err-l"><ly-icon name="info" />{{ t("ly.co.needAddress", "Add a delivery address") }}</p>
@@ -321,8 +321,8 @@
                 <div :aria-label="t('ly.co.billingAria', 'Billing address')" class="bills" role="radiogroup">
                   <label class="bill"
                     ><input :checked="!nx_billing_custom" class="rdo" name="ly-bill" type="radio" value="same" @change="nx_set_billing(false)" /><span
-                      ><b>{{ t("ly.co.same", "Same as delivery") }}</b
-                      ><small>{{ nx_is_pickup ? t("ly.co.sameReceiver", "Use the receiver details") : t("ly.co.sameAddress", "Use the delivery address on the receipt") }}</small></span
+                      ><b>{{ isService ? (has_delivery ? t("at.co.sameServiceAddr", "Same as the service address") : t("at.co.sameService", "Use my contact details")) : t("ly.co.same", "Same as delivery") }}</b
+                      ><small>{{ isService ? (has_delivery ? t("at.co.sameServiceAddrP", "Use the service address on the receipt") : t("at.co.sameServiceP", "The receipt uses the email above")) : nx_is_pickup ? t("ly.co.sameReceiver", "Use the receiver details") : t("ly.co.sameAddress", "Use the delivery address on the receipt") }}</small></span
                     ></label
                   >
                   <label class="bill"

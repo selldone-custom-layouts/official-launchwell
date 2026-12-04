@@ -107,7 +107,7 @@ StorefrontSDK.Setup(); // Set up the Shop SDK.
 // language (price-text.ts, the SM-355 lesson).
 // showSingle: the pill shows even with one currency and one language (the B
 // mockup's "USD" pill; its panel says what the shop sells in).
-bootRegion(store, { showSingle: true, format: (amount, code, decimals) => priceText(amount, code, store.getters.getShop, { decimals }) });
+bootRegion(store, { showSingle: true, minLanguages: 1, format: (amount, code, decimals) => priceText(amount, code, store.getters.getShop, { decimals }) });
 bootI18n(LAYOUT_EN, LAYOUT_LANGUAGES); // <html lang/dir>, and a language's words fetched when it is picked
 prepareLanguage((code) => loadLanguage(code)); // a picked language arrives with its words, never English first
 

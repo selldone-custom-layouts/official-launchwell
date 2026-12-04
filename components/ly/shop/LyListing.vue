@@ -59,8 +59,14 @@
 
         <template v-else>
           <!-- A collection: every collection as a chip -->
-          <nav v-if="kind === 'category'" :aria-label="t('ly.ls.collections', 'Collections')" class="cchips">
+          <nav v-if="kind === 'category' || kind === 'all'" :aria-label="t('ly.ls.collections', 'Collections')" class="cchips">
             <ul>
+              <!-- Atelier: every service on one page, the first chip (selected there) -->
+              <li>
+                <router-link :aria-current="kind === 'all' ? 'page' : undefined" :to="catalogueRoute()" class="cchip at-all"
+                  ><span class="cc-pl"><ly-icon name="box" /></span><span>{{ t("at.ls.allServices", "All services") }}</span></router-link
+                >
+              </li>
               <li v-for="c in ly.cats" :key="c.id">
                 <router-link :aria-current="cat && c.id === cat.id ? 'page' : undefined" :to="catTo(c)" class="cchip"
                   ><span class="cc-pl"><img v-if="topImg(c)" :src="topImg(c)" alt="" loading="lazy" /></span><span><bdi>{{ catTitle(c) }}</bdi></span></router-link
@@ -219,7 +225,7 @@ import LyEmpty from "../ui/LyEmpty.vue";
 import LyCard from "../ui/LyCard.vue";
 import LyStrip from "./LyStrip.vue";
 import { bySells, catOf, catTitle, catTo, closeLayer, ly, fmtDate, inCat, layer, loadDm, money, priceView, productImage, productTo, specGroups, specValue, toggleLayer } from "../ly";
-import { percentOff } from "../../kalio/kalio-catalog";
+import { catalogueRoute, percentOff } from "../../kalio/kalio-catalog";
 import { journalPage, postRoute } from "../../kalio/pages/kalio-journal";
 import { currentCurrency, isRtl, regionState, signOf } from "../../region-switcher/region";
 import { breakable, fitInCircle } from "../../bakini/fit-in-circle";
@@ -296,7 +302,7 @@ export default {
       return "all";
     },
     filters() {
-      return this.kind === "category";
+      return this.kind === "category" || this.kind === "all";
     },
     cat() {
       return this.ly.cats.find((c) => c.name === this.categoryName) || null;
@@ -561,6 +567,7 @@ export default {
   },
 
   methods: {
+    catalogueRoute,
     t,
     money,
     catTitle,

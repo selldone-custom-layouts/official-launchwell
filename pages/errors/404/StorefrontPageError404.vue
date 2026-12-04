@@ -80,7 +80,7 @@ export default defineComponent({
     go() {
       const text = this.q.trim();
       const r = (window as any).$storefront.routes;
-      this.$router.push(text ? { name: r.SHOP_PAGE, query: { search: text } } : catalogueRoute({}));
+      this.$router.push(text ? { name: r.SHOP_PAGE, query: { search: text } } : catalogueRoute());
     },
   },
 });

@@ -29,7 +29,7 @@
       </div>
     </template>
 
-    <template v-if="curs.length > 1 || (single && curs.length === 1)">
+    <template v-if="curs.length >= 1">
       <p :id="ids.cur" class="rs-chips__t">{{ t("region.currency") }}</p>
       <div :aria-labelledby="ids.cur" class="rs-chips__row" role="radiogroup" @keydown="onArrows">
         <button

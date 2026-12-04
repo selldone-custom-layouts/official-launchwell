@@ -12,63 +12,50 @@
 -->
 <template>
   <div class="ly ly-ftrwrap">
-    <footer class="ftr">
-      <ly-photo aria-hidden="true" art="croissant" class="ftr-tex" deep name="footer">
-        <template #fallback><span aria-hidden="true" class="ph-art"></span></template>
-      </ly-photo>
-      <div class="wrap ftr-in">
-        <div class="ftr-brand">
-          <span class="ftr-wm"><bdi>{{ shopName }}</bdi></span>
-          <p class="ftr-line">{{ line }}</p>
-        </div>
-        <div v-if="facts.ready && (facts.address || openLine)" class="ftr-col">
-          <h3>{{ t("ly.ftr.visit", "Visit") }}</h3>
-          <p v-if="addressLines.length">
-            <template v-for="(l, i) in addressLines" :key="i"><bdi>{{ l }}</bdi><br v-if="i < addressLines.length - 1" /></template>
-          </p>
-          <p v-if="openLine" class="ftr-h">{{ openLine }}</p>
-        </div>
-        <div v-if="cats.length" class="ftr-col">
-          <h3>{{ t("ly.ftr.shop", "Shop") }}</h3>
-          <ul class="ftr-l">
-            <li v-for="c in cats.slice(0, 8)" :key="c.id">
-              <router-link :to="catTo(c)"><bdi>{{ catTitle(c) }}</bdi></router-link>
-            </li>
-          </ul>
-        </div>
-        <div v-if="facts.ready && (facts.email || facts.phone)" class="ftr-col">
-          <h3>{{ t("ly.ftr.contact", "Contact") }}</h3>
-          <p v-if="facts.email">
-            <a :href="'mailto:' + facts.email">{{ facts.email }}</a>
-          </p>
-          <a v-if="facts.phone" :href="'tel:' + facts.phone.replace(/[^\d+]/g, '')" class="ftr-phone" dir="ltr">{{ facts.phone }}</a>
-          <ul class="ftr-l sm">
-            <li><router-link :to="blogTo">{{ t("ly.ftr.journal", "Journal") }}</router-link></li>
-            <li><router-link :to="{ name: r.SHOP_PROFILE_PAGE_ABOUT_US }">{{ t("ly.ftr.about", "About") }}</router-link></li>
-            <li><router-link :to="{ name: r.SHOP_CONTACT_US }">{{ t("ly.ftr.contactPage", "Contact") }}</router-link></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- The theme switcher (the owner, 10 November 2026: in the footer on
-           every Layout), only on the Layout's showcase shop. -->
-      <div v-if="theme.enabled" class="dts-row">
-        <div class="wrap dts-in"><theme-switcher-row /></div>
-      </div>
-
-      <div class="ftr-bot">
-        <div class="wrap fb-in">
-          <nav :aria-label="t('ly.ftr.legal', 'Legal')">
-            <router-link :to="{ name: r.SHOP_PROFILE_PAGE_PRIVACY }">{{ t("ly.ftr.privacy", "Privacy") }}</router-link>
-            <router-link :to="{ name: r.SHOP_PROFILE_PAGE_TERMS }">{{ t("ly.ftr.terms", "Terms") }}</router-link>
-            <router-link :to="faqTo">{{ t("ly.ftr.faq", "FAQ") }}</router-link>
-            <s-footer-section-gdpr class="ly-gdpr"></s-footer-section-gdpr>
-          </nav>
-          <div class="fb-end">
-            <s-storefront-social-buttons class="ly-social"></s-storefront-social-buttons>
-            <span>© {{ year }} <bdi>{{ shopName }}</bdi><template v-if="facts.city"> · <bdi>{{ facts.city }}</bdi></template></span>
-            <s-footer-section-selldone class="ly-made"></s-footer-section-selldone>
+    <!-- Launchwell's footer (lead-gen.html .ft): the studio mark and the shop's line with Get a free quote; the live
+         service areas; the studio's pages; the legal pages and the cart. Then the Theme row (the owner's rule: in the
+         footer, only on the showcase shop) and the legal row. -->
+    <footer class="ftr lw-ftr">
+      <div class="lw-wrap">
+        <div class="lw-g">
+          <div>
+            <router-link class="lw-logo" to="/"><span class="lw-mark"><lw-icon name="rocket" /></span><bdi>{{ shopName }}</bdi></router-link>
+            <p data-shop-text>{{ line }}</p>
+            <router-link :to="contactTo" class="lw-btn pri sm ft-q">{{ t('lw.hdr.quote', 'Get a free quote') }}</router-link>
           </div>
+          <div v-if="cats.length">
+            <h4>{{ t('lw.ftr.services', 'Services') }}</h4>
+            <router-link v-for="c in cats" :key="c.id" :to="catTo(c)" class="l"><bdi>{{ catTitle(c) }}</bdi></router-link>
+          </div>
+          <div>
+            <h4>{{ t('lw.ftr.studio', 'Studio') }}</h4>
+            <router-link :to="{ name: r.SHOP_PROFILE_PAGE_ABOUT_US }" class="l">{{ t('lw.nav.about', 'About') }}</router-link>
+            <router-link :to="workTo" class="l">{{ t('lw.ftr.cases', 'Case studies') }}</router-link>
+            <router-link :to="blogTo" class="l">{{ t('lw.nav.blog', 'Blog') }}</router-link>
+            <router-link :to="faqTo" class="l">{{ t('lw.nav.faq', 'FAQ') }}</router-link>
+            <router-link :to="contactTo" class="l">{{ t('lw.nav.contact', 'Contact') }}</router-link>
+          </div>
+          <div>
+            <h4>{{ t('lw.ftr.legal', 'Legal') }}</h4>
+            <router-link :to="{ name: r.SHOP_PROFILE_PAGE_TERMS }" class="l">{{ t('lw.nav.terms', 'Terms') }}</router-link>
+            <router-link :to="{ name: r.SHOP_PROFILE_PAGE_PRIVACY }" class="l">{{ t('lw.ftr.privacy', 'Privacy') }}</router-link>
+            <router-link :to="cartTo" class="l">{{ t('lw.ftr.cart', 'Cart') }}</router-link>
+            <a v-if="facts.ready && facts.email" :href="'mailto:' + facts.email" class="l">{{ facts.email }}</a>
+            <a v-if="facts.ready && facts.phone" :href="'tel:' + facts.phone.replace(/[^\d+]/g, '')" class="l" dir="ltr">{{ facts.phone }}</a>
+          </div>
+        </div>
+
+        <div v-if="theme.enabled" class="dts-row"><theme-switcher-row /></div>
+
+        <div class="lw-bt">
+          <span>© {{ year }} <bdi>{{ shopName }}</bdi></span>
+          <nav :aria-label="t('ly.ftr.legal', 'Legal')">
+            <router-link :to="{ name: r.SHOP_PROFILE_PAGE_TERMS }">{{ t('lw.nav.terms', 'Terms') }}</router-link>
+            <router-link :to="{ name: r.SHOP_PROFILE_PAGE_PRIVACY }">{{ t('lw.ftr.privacy', 'Privacy') }}</router-link>
+            <s-footer-section-gdpr class="ly-gdpr"></s-footer-section-gdpr>
+            <s-storefront-social-buttons class="ly-social"></s-storefront-social-buttons>
+            <s-footer-section-selldone class="ly-made"></s-footer-section-selldone>
+          </nav>
         </div>
       </div>
     </footer>
@@ -77,6 +64,8 @@
 
 <script>
 import LyPhoto from "../LyPhoto.vue";
+import LwIcon from "../lw/LwIcon.vue";
+import { areas, contactRoute, workRoute } from "../lw/lw";
 import ThemeSwitcherRow from "../../theme-switcher/ThemeSwitcherRow.vue";
 import { themeState } from "../../theme-switcher/theme-switcher";
 import SStorefrontSocialButtons from "@selldone/components-vue/storefront/social/SStorefrontSocialButtons.vue";
@@ -91,7 +80,7 @@ const US = { California: "CA", "New York": "NY", Texas: "TX", Washington: "WA", 
 
 export default {
   name: "LyFooter",
-  components: { LyPhoto, ThemeSwitcherRow, SStorefrontSocialButtons, SFooterSectionGdpr, SFooterSectionSelldone },
+  components: { LyPhoto, LwIcon, ThemeSwitcherRow, SStorefrontSocialButtons, SFooterSectionGdpr, SFooterSectionSelldone },
   data: () => ({ theme: themeState, ly }),
   computed: {
     shop() {
@@ -111,7 +100,17 @@ export default {
       return new Date().getFullYear();
     },
     cats() {
-      return this.ly.cats;
+      void this.ly.products;
+      return areas();
+    },
+    contactTo() {
+      return contactRoute();
+    },
+    workTo() {
+      return workRoute();
+    },
+    cartTo() {
+      return { name: this.r.BASKET_PAGE, params: { type: "SERVICE" } };
     },
     blogTo() {
       return journalRoute();
@@ -120,13 +119,10 @@ export default {
       return this.$router.hasRoute("ShopFAQ") ? { name: "ShopFAQ" } : { name: this.r.SHOP_CONTACT_US };
     },
     /* "Come to the counter, or let the courier come to you." From the shop's ways. */
+    /* the shop's own description, else the Layout's line */
     line() {
-      const f = this.facts;
-      if (f.pickup && f.courier) return t("ly.ftr.lineBoth", "Come to the counter, or let the courier come to you.");
-      if (f.courier) return t("ly.ftr.lineCourier", "Let the courier come to you.");
-      if (f.pickup) return t("ly.ftr.linePickup", "Come to the counter.");
-      if (f.shipping) return t("ly.ftr.lineShip", "Sold one by one, shipped to your door.");
-      return t("ly.ftr.lineNone", "Sold one by one.");
+      const d = String(this.shop?.description || "").trim();
+      return d || t("lw.ftr.line", "Websites, web apps, online stores, MVPs and integrations, designed, built and cared for by one team.");
     },
     /* The street; city, state and postcode; the country. */
     addressLines() {

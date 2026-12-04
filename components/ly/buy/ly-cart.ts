@@ -99,7 +99,7 @@ export default {
     },
     /* The step pills' icons and states as the mockup draws them. */
     pr_steps(this: any) {
-      const icons: Record<string, string> = { bag: "bag", details: "user", delivery: "bike", payment: "cash" };
+      const icons: Record<string, string> = { bag: "bag", details: "user", delivery: this.isService ? "doc" : "bike", payment: "cash" };
       return this.nx_steps.map((s: any) => ({ ...s, icon: icons[s.key], state: s.state === "todo" ? "next" : s.state }));
     },
     /* "Often added": six best sellers not in the bag, from other collections first. */
@@ -241,7 +241,9 @@ export default {
       return [
         { key: "bag", label: t("bakini.n.co.stepBag", "Bag"), state: "done", to: { query: {} } },
         { key: "details", label: t("bakini.n.co.stepDetails", "Details"), state: details, anchor: "co-details" },
-        { key: "delivery", label: t("bakini.n.co.stepDelivery", "Delivery"), state: delivery, anchor: "co-delivery" },
+        this.isService
+          ? { key: "delivery", label: t("at.co.stepBilling", "Billing"), state: delivery, anchor: "co-billing" }
+          : { key: "delivery", label: t("bakini.n.co.stepDelivery", "Delivery"), state: delivery, anchor: "co-delivery" },
         { key: "payment", label: t("bakini.n.co.stepPayment", "Payment"), state: payment, anchor: "co-pay" },
       ];
     },
@@ -332,7 +334,7 @@ export default {
       return [...list.filter((w: any) => w.type !== pickup), ...list.filter((w: any) => w.type === pickup)];
     },
     shopTo(): any {
-      return catalogueRoute({});
+      return catalogueRoute();
     },
     nx_often(this: any): any[] {
       const inBag = new Set(this.nx_lines.map((it: any) => it.product_id));

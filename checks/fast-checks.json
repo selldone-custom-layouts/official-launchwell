@@ -79,14 +79,49 @@
   },
   "home_sections": [
     {
-      "section": "hero",
+      "section": "lw-hero",
+      "variant": "form",
+      "band": false
+    },
+    {
+      "section": "lw-areas",
+      "variant": "cards",
+      "band": false
+    },
+    {
+      "section": "lw-packages",
+      "variant": "tabs",
+      "band": false
+    },
+    {
+      "section": "lw-work",
+      "variant": "cases",
+      "band": false
+    },
+    {
+      "section": "lw-band",
+      "variant": "quote",
+      "band": false
+    },
+    {
+      "section": "lw-steps",
+      "variant": "four",
+      "band": false
+    },
+    {
+      "section": "lw-reviews",
+      "variant": "cards",
+      "band": false
+    },
+    {
+      "section": "lw-faq",
       "variant": "split",
       "band": false
     },
     {
-      "section": "about",
-      "variant": "story",
-      "band": true
+      "section": "lw-cta",
+      "variant": "form",
+      "band": false
     }
   ],
   "photo_slots": [

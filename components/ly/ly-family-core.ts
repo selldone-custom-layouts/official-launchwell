@@ -156,6 +156,23 @@ export function family(input: string): { light: Family; dark: Family } {
     "map-land": f(0.21, 0.016), "map-block": dPlate, "map-road": f(0.3, 0.02), "map-main": f(0.36, 0.03), "map-water": f(0.3, 0.035), "map-park": f(0.25, 0.03), "map-label": dMuted, "map-pin": dInk,
     scrim: rgba(f(0.1, 0.02), 0.62), "brand-sw": "var(--ly-act)",
   };
+  /* Launchwell: the mockup's brand panel colours from the same hue (lead-gen.html: #0f4a42 brand, #0a3832 deep,
+     #dcebe4 soft, #0f5a50 brand text, #f3f6f2 page, #e8eee8 plate), light and dark. */
+  const lwBgL = f(0.972, 0.006);
+  const lwSoftL = f(0.93, 0.025);
+  const lwSoftD = f(0.3, 0.045);
+  Object.assign(light, {
+    'lw-bg': lwBgL, 'lw-surf2': f(0.942, 0.009), 'lw-img': f(0.92, 0.006),
+    'lw-brand': f(0.37, 0.075), 'lw-brand2': f(0.31, 0.06), 'lw-on-brand': f(0.975, 0.012), 'lw-brand-soft': lwSoftL,
+    'lw-brand-text': walk(0.45, 0.09, -0.004, (x) => contrast(x, lwSoftL) >= 4.8 && contrast(x, lwBgL) >= 5.5),
+    'lw-on-brand-2': f(0.9, 0.025), 'lw-on-brand-3': f(0.86, 0.08), 'lw-ft-ink': f(0.9, 0.03), 'lw-ft-mut': f(0.78, 0.04), 'lw-ft-h': f(0.7, 0.05),
+  });
+  Object.assign(dark, {
+    'lw-bg': f(0.165, 0.014), 'lw-surf2': f(0.26, 0.025), 'lw-img': f(0.25, 0.02),
+    'lw-brand': f(0.33, 0.06), 'lw-brand2': f(0.29, 0.05), 'lw-on-brand': f(0.96, 0.012), 'lw-brand-soft': lwSoftD,
+    'lw-brand-text': walk(0.8, 0.11, 0.004, (x) => contrast(x, lwSoftD) >= 4.8),
+    'lw-on-brand-2': f(0.9, 0.025), 'lw-on-brand-3': f(0.86, 0.08), 'lw-ft-ink': f(0.9, 0.03), 'lw-ft-mut': f(0.76, 0.04), 'lw-ft-h': f(0.66, 0.05),
+  });
   return (cache[hex] = { light, dark });
 }
 

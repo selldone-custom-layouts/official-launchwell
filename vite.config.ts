@@ -115,7 +115,7 @@ export default ({mode}: any) => {
           darkTokens({
             darkSelector: "html.ly-dark",
             include: [/\/style\//, /\/StorefrontApp\.vue/, /\/components\//, /\/pages\//, /\/layouts\//],
-            exclude: [/\/node_modules\//, /\/modules\/pagebuilder\//, /\/theme-switcher\//, /\/style\/ly\//, /\/style\/ly-[\w-]*\.scss/, /\/components\/ly\//],
+            exclude: [/\/node_modules\//, /\/modules\/pagebuilder\//, /\/theme-switcher\//, /\/style\/ly\//, /\/style\/ly-[\w-]*\.scss/, /\/components\/ly\//, /\/style\/launchwell\.scss/],
             lightVars: [],
             card: "#2d221b",
             raise: "#352920",

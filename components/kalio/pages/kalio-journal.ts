@@ -102,6 +102,8 @@ export function postRoute(article: any) {
  *  another shop's folder (molino's four posts are shop 839's). The page then
  *  says it is sample text, as the owner asked. */
 export function isDemoPost(article: any, shop: any): boolean {
+  /* Atelier: a picture from Selldone's shared article library is demo content too */
+  if (/\/app\/article\/images\//.test(String(article?.image || ""))) return true;
   const match = /\/shops\/(\d+)\//.exec(String(article?.image || ""));
   return !!match && !!shop?.id && Number(match[1]) !== Number(shop.id);
 }

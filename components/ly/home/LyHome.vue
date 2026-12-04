@@ -6,7 +6,7 @@
   the family tint (scripts/skin-apply.mjs refuses two tints side by side).
 -->
 <template>
-  <div class="ly ly-home">
+  <div class="ly ly-home lw-home">
     <component :is="s.component" v-for="(s, i) in sections" :key="s.section + '-' + i" :band="s.band" :variant="s.variant" />
   </div>
 </template>
@@ -26,6 +26,15 @@ import SelectionSection from "./sections/SelectionSection.vue";
 import PhotoBand from "./sections/PhotoBand.vue";
 import MarqueeSection from "./sections/MarqueeSection.vue";
 import JournalSection from "./sections/JournalSection.vue";
+import LwHero from "./sections/lw/LwHero.vue";
+import LwAreas from "./sections/lw/LwAreas.vue";
+import LwPackages from "./sections/lw/LwPackages.vue";
+import LwWork from "./sections/lw/LwWork.vue";
+import LwBand from "./sections/lw/LwBand.vue";
+import LwStepsSec from "./sections/lw/LwStepsSec.vue";
+import LwReviewsSec from "./sections/lw/LwReviewsSec.vue";
+import LwFaqSec from "./sections/lw/LwFaqSec.vue";
+import LwCta from "./sections/lw/LwCta.vue";
 
 /* section id (sections.json) -> its component; the variant is a prop the component draws */
 const REGISTRY = {
@@ -40,6 +49,15 @@ const REGISTRY = {
   photoband: PhotoBand,
   marquee: MarqueeSection,
   journal: JournalSection,
+  "lw-hero": LwHero,
+  "lw-areas": LwAreas,
+  "lw-packages": LwPackages,
+  "lw-work": LwWork,
+  "lw-band": LwBand,
+  "lw-steps": LwStepsSec,
+  "lw-reviews": LwReviewsSec,
+  "lw-faq": LwFaqSec,
+  "lw-cta": LwCta,
 };
 
 export default {

@@ -26,107 +26,62 @@
   <div v-if="!$store.getters.getIsNative" class="ly ly-hdrwrap">
     <a class="skip" href="#main" @click.prevent="skip">{{ t("ly.hdr.skip", "Skip to content") }}</a>
 
-    <div class="topbar">
-      <div class="wrap tb-in">
-        <ul v-if="facts.ready" :aria-label="t('ly.hdr.facts', 'Shop facts')" class="tb-l">
-          <li v-if="openLine">{{ openLine }}</li>
-          <li v-if="payWord">{{ payWord }}</li>
-          <li v-if="facts.pickup && street">{{ t("ly.hdr.pickupAt", "Pickup at {street}", { street }) }}</li>
-        </ul>
-        <ul :aria-label="t('ly.hdr.contact', 'Contact')" class="tb-r">
-          <li v-if="regionOn" class="tb-rg">
-            <button
-              :key="regionKey"
-              :aria-expanded="is('rgp') ? 'true' : 'false'"
-              :aria-label="t('ly.hdr.regionAria', 'Language and currency: {value}', { value: regionShort })"
-              aria-controls="rgp"
-              class="rg-pill rs-pick__btn"
-              type="button"
-              @click="toggle('rgp', $event)"
-            >
-              <ly-icon name="globe" /><span dir="ltr">{{ regionShort }}</span><ly-icon cls="chev" name="down" />
-            </button>
-          </li>
-          <li v-if="facts.ready && facts.phone" class="tb-tel"><a :href="tel" dir="ltr">{{ facts.phone }}</a></li>
-          <li v-if="facts.ready && facts.email" class="tb-mail"><a :href="'mailto:' + facts.email">{{ facts.email }}</a></li>
-        </ul>
+    <!-- Launchwell's contact bar: the shop's phone and email (each only when the shop has it) and Get a free quote;
+         the whole bar is hidden while the shop has neither. -->
+    <div v-if="facts.ready && (facts.phone || facts.email)" class="lw-topbar">
+      <div class="tb-in">
+        <a v-if="facts.phone" :href="tel" dir="ltr"><lw-icon name="phone" small /><span>{{ facts.phone }}</span></a>
+        <a v-if="facts.email" :href="'mailto:' + facts.email"><lw-icon name="mail" small /><span class="tl">{{ facts.email }}</span></a>
+        <router-link :to="contactTo" class="q">{{ t('lw.hdr.quote', 'Get a free quote') }}<lw-icon name="arrow" small /></router-link>
       </div>
     </div>
 
-    <header id="hdr" class="hdr">
-      <div class="wrap hdr-in">
-        <button
-          :aria-expanded="is('menu') ? 'true' : 'false'"
-          :aria-label="t('ly.hdr.menu', 'Menu')"
-          aria-controls="menu"
-          class="ibtn menu-btn"
-          type="button"
-          @click="toggle('menu', $event)"
+    <header id="hdr" class="hdr lw-hdrbar">
+      <div class="lw-hd-in">
+        <router-link :aria-label="t('lw.hdr.homeAria', '{shop} home', { shop: shopName })" class="lw-logo" to="/"
+          ><span class="lw-mark"><lw-icon name="rocket" /></span><bdi>{{ shopName }}</bdi></router-link
         >
-          <ly-icon name="menu" />
-        </button>
-
-        <nav :aria-label="t('ly.hdr.main', 'Main')" class="nav">
-          <ul>
-            <li class="has-dd">
-              <button :aria-expanded="is('dd-shop') ? 'true' : 'false'" aria-controls="dd-shop" class="nav-a" type="button" @click="toggle('dd-shop', $event)">
-                {{ t("ly.hdr.shop", "Shop") }}<ly-icon cls="chev" name="down" />
-              </button>
-              <div id="dd-shop" :class="['dd', { open: is('dd-shop') }]">
-                <div class="dd-main">
-                <p class="dd-h">{{ t("ly.hdr.collections", "The collections") }}</p>
-                <ul class="dd-list">
-                  <li v-for="c in cats" :key="c.id">
-                    <router-link :to="catTo(c)">
-                      <span class="dd-th"><img v-if="topImg(c)" :src="topImg(c)" alt="" loading="lazy" /></span>
-                      <span class="dd-tx"
-                        ><b><bdi>{{ catTitle(c) }}</bdi></b><small v-if="fromPrice(c)">{{ t("ly.hdr.from", "From {price}", { price: fromPrice(c) }) }}</small></span
-                      >
-                    </router-link>
-                  </li>
-                </ul>
-                <router-link :to="dealsTo" class="dd-all">{{ dealsLine }}<ly-icon name="right" /></router-link>
-                </div>
-                <router-link v-if="feature" :to="catTo(feature)" class="dd-feat">
-                  <span class="dd-fph"><img :src="featurePhoto" alt="" loading="lazy" /></span>
-                  <span class="dd-fk">{{ t("ly.hdr.mostOrdered", "Most ordered") }}</span>
-                  <b><bdi>{{ catTitle(feature) }}</bdi></b>
-                </router-link>
-              </div>
-            </li>
-            <li>
-              <router-link :aria-current="onDeals ? 'page' : undefined" :to="dealsTo" class="nav-a">{{ t("ly.hdr.deals", "Deals") }}</router-link>
-            </li>
-            <li>
-              <router-link :aria-current="onJournal ? 'page' : undefined" :to="blogTo" class="nav-a">{{ t("ly.hdr.journal", "Journal") }}</router-link>
-            </li>
-            <li>
-              <router-link :to="aboutTo" class="nav-a">{{ t("ly.hdr.about", "About") }}</router-link>
-            </li>
-            <li>
-              <router-link :to="contactTo" class="nav-a">{{ t("ly.hdr.contact", "Contact") }}</router-link>
-            </li>
-          </ul>
+        <nav :aria-label="t('ly.hdr.main', 'Main')" class="lw-nav">
+          <router-link v-for="n in navItems" :key="n.k" :aria-current="onNav === n.k ? 'page' : undefined" :class="{ on: onNav === n.k }" :to="n.to">{{ n.label }}</router-link>
         </nav>
-
-        <ly-logo />
-
-        <div class="tools">
-          <button :aria-expanded="is('srch') ? 'true' : 'false'" :aria-label="t('ly.hdr.search', 'Search')" aria-controls="srch" class="ibtn" type="button" @click="toggle('srch', $event)">
-            <ly-icon name="search" />
+        <div class="lw-hd-act">
+          <button
+            v-if="regionOn"
+            :key="regionKey"
+            :aria-expanded="is('rgp') ? 'true' : 'false'"
+            :aria-label="t('ly.hdr.regionAria', 'Language and currency: {value}', { value: regionShort })"
+            aria-controls="rgp"
+            class="lw-rg rg-pill rs-pick__btn"
+            type="button"
+            @click="toggle('rgp', $event)"
+          >
+            <lw-icon name="globe" small /><span dir="ltr">{{ regionShort }}</span>
           </button>
-          <router-link :aria-label="t('ly.hdr.account', 'Account')" :to="accountTo" class="ibtn acct"><ly-icon name="user" /></router-link>
+          <button :aria-expanded="is('srch') ? 'true' : 'false'" :aria-label="t('ly.hdr.search', 'Search')" aria-controls="srch" class="lw-icb" type="button" @click="toggle('srch', $event)">
+            <lw-icon name="search" />
+          </button>
+          <router-link :aria-label="t('ly.hdr.account', 'Account')" :to="accountTo" class="lw-icb acct"><lw-icon name="user" /></router-link>
           <button
             :aria-expanded="is('drawer') ? 'true' : 'false'"
-            :aria-label="t('ly.hdr.bagAria', { one: 'Bag, {n} piece', other: 'Bag, {n} pieces' }, { n: units })"
+            :aria-label="t('ly.hdr.bagAria', { one: 'Cart, {n} service', other: 'Cart, {n} services' }, { n: units })"
             aria-controls="drawer"
-            class="ibtn bag-btn"
+            class="lw-icb bag-btn"
             type="button"
             @click="toggle('drawer', $event)"
           >
-            <ly-icon name="bag" /><span v-if="units" class="count">{{ units > 99 ? "99+" : units }}</span>
+            <lw-icon name="cart" /><span v-if="units" class="badge">{{ units > 99 ? '99+' : units }}</span>
           </button>
-          <a :href="orderHref" class="btn sm alt order" @click.prevent="orderNow">{{ t("ly.hdr.orderNow", "Order now") }}</a>
+          <router-link :to="contactTo" class="lw-btn pri sm hd-q">{{ t('lw.hdr.quote', 'Get a free quote') }}</router-link>
+          <button
+            :aria-expanded="is('menu') ? 'true' : 'false'"
+            :aria-label="t('lw.hdr.openMenu', 'Open menu')"
+            aria-controls="menu"
+            class="lw-icb menu-btn"
+            type="button"
+            @click="toggle('menu', $event)"
+          >
+            <lw-icon name="menu" />
+          </button>
         </div>
       </div>
 
@@ -185,54 +140,21 @@
           <p v-if="regionNote" class="rgp-note">{{ regionNote }}</p>
         </div>
 
-        <!-- The phone menu: a panel from the left. -->
-        <nav id="menu" :aria-label="t('ly.hdr.menu', 'Menu')" :class="['panel', 'menu', { open: is('menu') }]">
+        <!-- The phone menu (lead-gen.html .drawer): a sheet from the end side with the pages and the quote. -->
+        <nav id="menu" :aria-label="t('ly.hdr.menu', 'Menu')" :class="['panel', 'menu', 'lw-menu', { open: is('menu') }]">
           <div class="pn-hd">
-            <span class="pn-t">{{ t("ly.hdr.menu", "Menu") }}</span>
-            <button :aria-label="t('ly.hdr.closeMenu', 'Close menu')" class="ibtn x" type="button" @click="closeLayer()"><ly-icon name="close" /></button>
+            <router-link class="lw-logo" to="/"><span class="lw-mark"><lw-icon name="rocket" /></span><bdi>{{ shopName }}</bdi></router-link>
+            <button :aria-label="t('ly.hdr.closeMenu', 'Close menu')" class="lw-icb" type="button" @click="closeLayer()"><lw-icon name="x" /></button>
           </div>
-          <p class="pn-h">{{ t("ly.hdr.collections", "The collections") }}</p>
-          <ul class="pn-list">
-            <li v-for="c in menuCats" :key="c.id">
-              <router-link :to="catTo(c)">
-                <span class="th"><img v-if="topImg(c)" :src="topImg(c)" alt="" loading="lazy" /></span><span><bdi>{{ catTitle(c) }}</bdi></span><ly-icon cls="chev" name="right" />
-              </router-link>
-            </li>
-            <li v-if="menuRest.length">
-              <button :aria-expanded="moreOpen ? 'true' : 'false'" class="pn-more" type="button" @click="moreOpen = !moreOpen">
-                <span class="th"><ly-icon :name="moreOpen ? 'up' : 'down'" /></span
-                ><span>{{ moreOpen ? t("ly.hdr.fewer", "Show fewer") : t("ly.hdr.more", "Show {n} more", { n: menuRest.length }) }}</span>
-              </button>
-            </li>
-          </ul>
-          <ul class="pn-list plain">
-            <li>
-              <router-link :to="dealsTo"><span>{{ t("ly.hdr.deals", "Deals") }}</span><ly-icon cls="chev" name="right" /></router-link>
-            </li>
-            <li>
-              <router-link :to="blogTo"><span>{{ t("ly.hdr.journal", "Journal") }}</span><ly-icon cls="chev" name="right" /></router-link>
-            </li>
-            <li>
-              <router-link :to="aboutTo"><span>{{ t("ly.hdr.about", "About") }}</span><ly-icon cls="chev" name="right" /></router-link>
-            </li>
-            <li>
-              <router-link :to="contactTo"><span>{{ t("ly.hdr.contact", "Contact") }}</span><ly-icon cls="chev" name="right" /></router-link>
-            </li>
-            <li>
-              <router-link :to="accountTo"><span>{{ t("ly.hdr.account", "Account") }}</span><ly-icon cls="chev" name="right" /></router-link>
-            </li>
-            <li v-if="regionOn">
-              <button :key="regionKey" aria-controls="langsheet" class="pn-rg rs-row" type="button" @click="openLayer('langsheet', $event.currentTarget)">
-                <span>{{ t("region.title", "Language & currency") }}</span><span class="pn-rg-v" dir="ltr">{{ regionShort }}</span><ly-icon cls="chev" name="right" />
-              </button>
-            </li>
-          </ul>
-          <div class="pn-info">
-            <p v-if="openLine"><ly-icon name="clock" /><span>{{ openLine }}</span></p>
-            <p v-if="facts.address"><ly-icon name="pin" /><span><bdi>{{ facts.address }}</bdi></span></p>
-            <p v-if="facts.phone">
-              <a :href="tel"><ly-icon name="phone" /><span dir="ltr">{{ facts.phone }}</span></a>
-            </p>
+          <router-link v-for="n in navItems" :key="n.k" :class="['row', { on: onNav === n.k }]" :to="n.to">{{ n.label }}<lw-icon name="arrow" small /></router-link>
+          <router-link :to="accountTo" class="row">{{ t('ly.hdr.account', 'Account') }}<lw-icon name="arrow" small /></router-link>
+          <button v-if="regionOn" :key="regionKey" aria-controls="langsheet" class="row rs-row" type="button" @click="openLayer('langsheet', $event.currentTarget)">
+            <span>{{ t('region.title', 'Language & currency') }}</span><span class="pn-rg-v" dir="ltr">{{ regionShort }}</span>
+          </button>
+          <router-link :to="contactTo" class="lw-btn pri wide">{{ t('lw.hdr.quote', 'Get a free quote') }}</router-link>
+          <div v-if="facts.ready && (facts.phone || facts.email)" class="pn-info">
+            <a v-if="facts.phone" :href="tel"><lw-icon name="phone" small /><span dir="ltr">{{ facts.phone }}</span></a>
+            <a v-if="facts.email" :href="'mailto:' + facts.email"><lw-icon name="mail" small /><span>{{ facts.email }}</span></a>
           </div>
         </nav>
 
@@ -260,6 +182,8 @@
 <script>
 import LyLogo from "../LyLogo.vue";
 import LyIcon from "../LyIcon.vue";
+import LwIcon from "../lw/LwIcon.vue";
+import { servicesRoute, workRoute, faqRoute } from "../lw/lw";
 import LyBagDrawer from "./LyBagDrawer.vue";
 import LyQuickView from "../ui/LyQuickView.vue";
 import RegionChips from "../../region-switcher/RegionChips.vue";
@@ -299,7 +223,7 @@ const STOP = new Set(["and", "with", "the", "of", "a", "an", "in", "on", "mini",
 
 export default {
   name: "LyHeader",
-  components: { LyLogo, LyIcon, LyBagDrawer, LyQuickView, RegionChips },
+  components: { LyLogo, LyIcon, LwIcon, LyBagDrawer, LyQuickView, RegionChips },
   props: {
     showSearch: { type: Boolean, default: true },
   },
@@ -472,6 +396,31 @@ export default {
     },
     accountTo() {
       return { name: "KalioAccountHome" };
+    },
+    /* Launchwell's top nav: Services, Work, Blog, About, FAQ, Terms, Contact (Privacy is in the footer) */
+    navItems() {
+      return [
+        { k: "services", label: t("lw.nav.services", "Services"), to: servicesRoute() },
+        { k: "work", label: t("lw.nav.work", "Work"), to: workRoute() },
+        { k: "blog", label: t("lw.nav.blog", "Blog"), to: this.blogTo },
+        { k: "about", label: t("lw.nav.about", "About"), to: this.aboutTo },
+        { k: "faq", label: t("lw.nav.faq", "FAQ"), to: faqRoute() },
+        { k: "terms", label: t("lw.nav.terms", "Terms"), to: { name: this.r.SHOP_PROFILE_PAGE_TERMS } },
+        { k: "contact", label: t("lw.nav.contact", "Contact"), to: this.contactTo },
+      ];
+    },
+    /* which nav item the page belongs to (a service and an area belong to Services, a post to Blog) */
+    onNav() {
+      const n = String(this.$route?.name || "");
+      const r = this.r;
+      if (n === "LwServices" || n === r.PRODUCT_PAGE || n === r.SHOP_CATEGORY_PAGE) return "services";
+      if (n === "LwWork") return "work";
+      if (this.onJournal) return "blog";
+      if (n === r.SHOP_PROFILE_PAGE_ABOUT_US) return "about";
+      if (n === "ShopFAQ") return "faq";
+      if (n === r.SHOP_PROFILE_PAGE_TERMS) return "terms";
+      if (n === r.SHOP_CONTACT_US) return "contact";
+      return "";
     },
     orderHref() {
       return "#selection";

@@ -21,6 +21,9 @@
   <div class="nx-shop-page ly-shop-page">
     <slot name="header" :center="true"></slot>
     <ly-home v-if="show_home" />
+    <!-- Launchwell: a service area is its own page (lead-gen.html #p-category); a filtered or searched list stays the listing -->
+    <lw-search-page v-else-if="search_page" :search="search_query" />
+    <lw-category-page v-else-if="area_page" :key="category_name" :category-name="category_name" />
     <ly-listing
       v-else
       :key="'ls-' + (category_name || '') + '|' + search_query + '|' + (deals_page ? 1 : 0) + '|' + ($route.query.brand || '') + '|' + ($route.query.price || '')"
@@ -36,6 +39,8 @@
 <script lang="ts">
 import LyHome from "../../components/ly/home/LyHome.vue";
 import LyListing from "../../components/ly/shop/LyListing.vue";
+import LwSearchPage from "../../components/ly/lw/pages/LwSearchPage.vue";
+import LwCategoryPage from "../../components/ly/lw/pages/LwCategoryPage.vue";
 import { StorefrontSeo } from "../../helpers/StorefrontSeo";
 
 /* The query keys that ask for the listing. Anything else in the address
@@ -52,7 +57,7 @@ function filterOf(query: any): any {
 
 export default {
   name: "StorefrontPageProducts",
-  components: { LyHome, LyListing },
+  components: { LyHome, LyListing, LwCategoryPage, LwSearchPage },
   inject: ["$shop"],
 
   data: () => ({
@@ -74,6 +79,14 @@ export default {
     },
     deals_page() {
       return !!filterOf(this.$route.query)?.only_has_discount && !this.search_query && !this.category_name;
+    },
+    /* a plain search (no filter, no area): the services that match, as Launchwell cards */
+    search_page() {
+      const keys = Object.keys(this.$route.query || {}).filter((k) => LISTING_KEYS.includes(k));
+      return !!this.search_query && !this.category_name && keys.every((k) => k === "search");
+    },
+    area_page() {
+      return !!this.category_name && !Object.keys(this.$route.query || {}).some((k) => LISTING_KEYS.includes(k));
     },
     show_home() {
       return (
