@@ -9,7 +9,7 @@
                     ?s=<service id> preselects the service (Get a quote on a card)
 -->
 <template>
-  <form ref="form" :class="['lw-lf', kind, { sent }]" novalidate @submit.prevent="send">
+  <form ref="form" :class="['lw-lf', kind, { sent }]" novalidate @change="readFields" @submit.prevent="send">
     <div v-if="!sent" class="fbody">
       <h3>{{ kind === "contact" ? t("lw.lf.project", "Your project") : t("lw.lf.title", "Get a free quote") }}</h3>
       <p v-if="kind === 'hero'" class="sub">{{ t("lw.lf.sub", "Tell us what you need. We reply by email with next steps.") }}</p>
@@ -36,26 +36,15 @@
         /></label>
         <label v-if="kind !== 'contact'" :class="['lw-fld', { full: kind === 'hero' }]"
           ><span>{{ t("lw.lf.need", "What do you need?") }}</span
-          ><select v-model="form.area" class="in" name="need">
-            <option value="">{{ t("lw.lf.chooseArea", "Choose a service area") }}</option>
-            <option v-for="c in cats" :key="c.id" :value="catTitle(c)">{{ catTitle(c) }}</option>
-            <option :value="t('lw.budget.unsure', 'Not sure yet')">{{ t("lw.budget.unsure", "Not sure yet") }}</option>
-          </select></label
+          ><lw-select v-model="form.area" :options="areaOptions" name="need" /></label
         >
         <label v-else class="lw-fld full"
           ><span>{{ t("lw.lf.service", "Service") }}</span
-          ><select v-model="form.service" class="in" name="service">
-            <option value="">{{ t("lw.budget.unsure", "Not sure yet") }}</option>
-            <optgroup v-for="g in groups" :key="g.id" :label="g.title">
-              <option v-for="p in g.list" :key="p.id" :value="String(p.id)">{{ optionLine(p) }}</option>
-            </optgroup>
-          </select></label
+          ><lw-select v-model="form.service" :lead="[{ value: '', label: t('lw.budget.unsure', 'Not sure yet') }]" :options="serviceGroups" grouped name="service" /></label
         >
         <label :class="['lw-fld', { full: kind !== 'cta' }]"
           ><span>{{ t("lw.lf.budget", "Budget") }}</span
-          ><select v-model="form.budget" class="in" name="budget">
-            <option v-for="b in budgets" :key="b" :value="b">{{ b }}</option>
-          </select></label
+          ><lw-select v-model="form.budget" :options="budgets.map((b) => ({ value: b, label: b }))" name="budget" /></label
         >
         <label v-if="kind === 'contact'" class="lw-fld full"
           ><span>{{ t("lw.lf.about", "About the project") }}</span
@@ -85,13 +74,18 @@
 
 <script>
 import LwIcon from "./LwIcon.vue";
+import LwSelect from "./LwSelect.vue";
 import { catTitle, ly, priceView } from "../ly";
 import { areas, budgets, sendLead, servicesIn, servicesRoute, unitLabel, unwatchForm, watchForm , cash as money } from "./lw";
 import { t } from "../../kalio/i18n/kalio-i18n";
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/* the form's field names and the data they fill */
+const FIELDS = { name: "name", email: "email", phone: "phone", company: "company", need: "area", service: "service", budget: "budget", msg: "message" };
+
 export default {
   name: "LwLeadForm",
-  components: { LwIcon },
+  components: { LwIcon, LwSelect },
   props: {
     kind: { type: String, default: "hero" },
     /** the service to preselect (Contact reads ?s=) */
@@ -122,6 +116,13 @@ export default {
     budgets() {
       return budgets();
     },
+    areaOptions() {
+      const unsure = t("lw.budget.unsure", "Not sure yet");
+      return [{ value: "", label: t("lw.lf.chooseArea", "Choose a service area") }, ...this.cats.map((c) => ({ value: catTitle(c), label: catTitle(c) })), { value: unsure, label: unsure }];
+    },
+    serviceGroups() {
+      return this.groups.map((g) => ({ label: g.title, options: g.list.map((p) => ({ value: String(p.id), label: this.optionLine(p) })) }));
+    },
     picked() {
       return this.form.service ? this.ly.products.find((p) => String(p.id) === String(this.form.service)) || null : null;
     },
@@ -133,6 +134,13 @@ export default {
     },
   },
   watch: {
+    /* a field put right clears its note at once (the note does not wait for the next send) */
+    "form.name"(v) {
+      if (this.errs.name && v.trim().length > 1) this.errs.name = "";
+    },
+    "form.email"(v) {
+      if (this.errs.email && EMAIL.test(v.trim())) this.errs.email = "";
+    },
     preselect: {
       handler(v) {
         if (v) this.form.service = String(v);
@@ -160,11 +168,25 @@ export default {
     optionLine(p) {
       return `${p.title} · ${money(priceView(this.shop, p).now)} ${unitLabel(p)}`.trim();
     },
+    /* Browser autofill can fill a field without an input event (Chrome hands the value to the page only after the
+       visitor's first click or key), so v-model may still hold "" while the field shows a name. Read what the fields
+       really hold before checking or sending. */
+    readFields() {
+      const el = this.$refs.form;
+      if (!el) return;
+      for (const [n, key] of Object.entries(FIELDS)) {
+        const f = el.querySelector(`[name="${n}"]`);
+        if (!f) continue;
+        const v = key === "message" ? f.value : String(f.value || "").trim();
+        if (v !== this.form[key]) this.form[key] = v;
+      }
+    },
     check() {
+      this.readFields();
       const f = this.form;
       this.errs = {
         name: f.name.length > 1 ? "" : t("lw.lf.errName", "Add your name"),
-        email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email) ? "" : t("lw.lf.errEmail", "Add a valid email address"),
+        email: EMAIL.test(f.email) ? "" : t("lw.lf.errEmail", "Add a valid email address"),
       };
       const first = ["name", "email"].find((k) => this.errs[k]);
       if (first) this.$refs.form.querySelector(`[name="${first}"]`)?.focus();

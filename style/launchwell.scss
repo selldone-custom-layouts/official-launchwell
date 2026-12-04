@@ -552,6 +552,120 @@ html.ly-dark .ly .lw-chip.pop {
   background: var(--lw-surf);
   color: var(--lw-ink);
 }
+/* the pick lists (LwSelect): the field is the same pill; the list is a rounded panel in the page's colours */
+.ly .lw-sel {
+  position: relative;
+  min-width: 0;
+}
+.ly .lw-lf .lw-sel-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+  cursor: pointer;
+  padding-right: 18px;
+}
+.ly .lw-sel-btn .v {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ly .lw-sel-btn .chev {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  stroke: var(--lw-mut);
+  transition: transform 0.18s;
+}
+.ly .lw-sel.open .lw-sel-btn {
+  box-shadow: inset 0 0 0 2px var(--ly-ring) !important;
+}
+.ly .lw-sel.open .chev {
+  transform: rotate(180deg);
+}
+.ly .lw-sel-pop {
+  position: fixed;
+  z-index: 60;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--lw-surf);
+  color: var(--lw-ink);
+  border-radius: var(--lw-ri);
+  box-shadow:
+    0 16px 40px rgba(13, 31, 27, 0.16),
+    inset 0 0 0 1px var(--lw-line);
+  padding: 6px;
+  animation: lw-sel-in 0.14s ease-out;
+}
+html.ly-dark .ly .lw-sel-pop {
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px var(--lw-line);
+}
+.ly .lw-sel-pop.up {
+  animation-name: lw-sel-up;
+}
+@keyframes lw-sel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes lw-sel-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.ly .lw-sel-pop ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ly .lw-sel-pop .op {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font: 400 15px/1.3 var(--ly-sans);
+  cursor: pointer;
+}
+.ly .lw-sel-pop .op > span {
+  flex: 1;
+  min-width: 0;
+}
+.ly .lw-sel-pop .op.act {
+  background: var(--lw-brand-soft);
+  color: var(--lw-brand-text);
+}
+.ly .lw-sel-pop .op.sel {
+  font-weight: 600;
+}
+.ly .lw-sel-pop .op .lw-i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  stroke: var(--lw-acc-text);
+}
+.ly .lw-sel-pop .gh {
+  padding: 12px 14px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lw-mut);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ly .lw-sel-pop,
+  .ly .lw-sel-btn .chev {
+    animation: none;
+    transition: none;
+  }
+}
 .ly .lw-lf .lw-btn {
   margin-top: 16px;
 }
