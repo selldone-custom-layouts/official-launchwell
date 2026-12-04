@@ -1,0 +1,10 @@
+{
+  "deploy_server": "https://layouts.selldone.com",
+  "deploy_path": "",
+  "package": "webino-launchwell-leads",
+  "name": "Launchwell Lead Studio",
+  "version": "1.0.0",
+  "storefront": true,
+  "backoffice": false,
+  "description": "A lead-generation Layout for a web studio that sells its services as products and answers quote requests: websites, web apps, online stores, MVPs, integrations and care plans, each a service with no shipping. A sticky header with the studio mark, Services, Work, Blog, About, FAQ, Terms and Contact, the cart and a Get a free quote button; Bricolage Grotesque headlines over Figtree in a deep green with an orange accent. The home: a green hero panel with the studio photo, three promises, the lowest live price and a quote form that sends to the shop inbox; a strip of what every service states; the service areas as cards; packages by area as tabs with price, saving, unit, delivery window, revisions and open slots; case studies from the blog; a custom-quote band; a four-step process; reviews from real product ratings (hidden when there are none); the shop FAQ; and a closing quote form. A services page with every package and the care plans (a Monthly / Annually toggle only when real subscription prices exist), area pages, a service page with facts, specs and Often ordered together, case studies, blog, article, Contact with the service preselected, FAQ, About, Terms and Privacy. A quick-contact pill that steps aside when a form is on screen, phone and email only when the shop has them, and a cart and checkout without delivery for services. Light and dark, 24 px panels, 14 px inner boxes and pills. Live data only."
+}

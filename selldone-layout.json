@@ -1,0 +1,30 @@
+{
+  "name": "Launchwell Lead Studio",
+  "shop": "Webino",
+  "kind": "Single shop · services · lead generation",
+  "summary": "A lead-generation web-studio Layout: a green hero with a live quote form, packages by area, case studies from the blog, the shop FAQ, a quick-contact pill and a checkout without delivery for services. Bricolage Grotesque over Figtree, light and dark.",
+  "live": "https://launchwell.selldone.shop",
+  "cover": "docs/screenshots/cover.jpg",
+  "screenshots": [
+    "docs/screenshots/desktop-home.jpg",
+    "docs/screenshots/desktop-category.jpg",
+    "docs/screenshots/desktop-product.jpg",
+    "docs/screenshots/desktop-cart.jpg",
+    "docs/screenshots/phone-home.jpg",
+    "docs/screenshots/phone-category.jpg",
+    "docs/screenshots/phone-product.jpg",
+    "docs/screenshots/phone-cart.jpg"
+  ],
+  "tags": [
+    "agency",
+    "services",
+    "lead-generation",
+    "web-studio",
+    "single-vendor",
+    "light",
+    "dark"
+  ],
+  "package": "webino-launchwell-leads",
+  "base": "selldone/storefront",
+  "status": "draft"
+}

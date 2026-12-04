@@ -1,0 +1,15 @@
+{
+ "name": "Webino",
+ "art": "none",
+ "bg": "#ffffff",
+ "ink": "#172522",
+ "muted": "#52615e",
+ "accent": "#ff6a2b",
+ "line": "#cfe5e1",
+ "serif": "Bricolage+Grotesque:wght@800",
+ "sans": "Figtree:wght@700",
+ "serifCss": "\"Bricolage Grotesque\",system-ui,sans-serif",
+ "sansCss": "\"Figtree\",system-ui,sans-serif",
+ "nameWeight": 800,
+ "nameTracking": "-.03em"
+}
