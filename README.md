@@ -42,14 +42,21 @@
 
 It runs on **[launchwell.selldone.shop](https://launchwell.selldone.shop)**, one domain of the Selldone shop Webino (Selldone lets each domain of a shop carry its own Layout; the shop's default and its other domains keep theirs).
 
-Everything is read live from the shop: its title (drawn as the wordmark), collections, products, prices and savings, delivery ways with their days, fees and time windows, the pickup point and its hours, the way to pay, the articles. Nothing about Webino is written in the code, so another shop that imports the Layout gets its own data. Selldone's own bag, checkout, payments and orders keep working underneath.
+Everything is read live from the shop: its title (drawn as the wordmark), its service areas (collections), its services (SERVICE products) with their prices, savings and open slots, the shop FAQ, the ways to pay and the articles (case studies). A cart that holds only services skips the address, the map and delivery. Nothing about Webino is written in the code, so another shop that imports the Layout gets its own data. Selldone's own bag, checkout, payments and orders keep working underneath.
 
 ## The home
 
 | # | Section | Variant | What it shows |
 | --- | --- | --- | --- |
-| 1 | `hero` | `split` | The shop's name and line on the left; the counter photo bleeding to the right edge of the frame, a framed inset across the seam with the best seller, the three most-ordered collections set large on the photo's dark corner (from Pralino). |
-| 2 | `about` | `story` | The story, the photo and the links, centred, without the numbers (pair it with counters; Domino's About). |
+| 1 | `lw-hero` | `form` | Launchwell: the green hero panel over the studio photo, eyebrow, headline, the lowest live price, the lead, three promises, two buttons and the quote form; the four-promise strip under it. |
+| 2 | `lw-areas` | `cards` | Launchwell: the service areas (live categories) as photo cards with their count and lowest price; the row fits the count. |
+| 3 | `lw-packages` | `tabs` | Launchwell: packages by area: a tab per live category, the services as cards (price, saving, unit, delivery, revisions, slots, Start project / Get a quote). |
+| 4 | `lw-work` | `cases` | Launchwell: the case-study posts from the blog as cards with the services they link to. |
+| 5 | `lw-band` | `quote` | Launchwell: the custom-quote band in the accent tint (Get a custom quote, Call when the shop has a phone). |
+| 6 | `lw-steps` | `four` | Launchwell: the four process steps (Discover, Design, Build, Launch). |
+| 7 | `lw-reviews` | `cards` | Launchwell: real Selldone product reviews on the services; hidden when there are none. |
+| 8 | `lw-faq` | `split` | Launchwell: the shop FAQ, four questions beside the heading and All questions. |
+| 9 | `lw-cta` | `form` | Launchwell: the closing brand panel with two promises and the quote form. |
 
 A section the shop has no data for hides itself; tint bands alternate with white.
 
@@ -62,14 +69,14 @@ A section the shop has no data for hides itself; tint bands alternate with white
 | ![A product on desktop](docs/screenshots/desktop-product.jpg) | ![A product on a phone](docs/screenshots/phone-product.jpg) |
 | ![The cart on desktop](docs/screenshots/desktop-cart.jpg) | ![The cart on a phone](docs/screenshots/phone-cart.jpg) |
 
-Take them from the live shop once it is pinned: `node --use-system-ca scripts/doc-shots.cjs` (through `new-shop-kits/pw-lock.sh`).
+Taken from the live shop; retake them with `node --use-system-ca scripts/doc-shots.cjs` (through `new-shop-kits/pw-lock.sh`).
 
 ## Tests
 
 Every check runs one browser at a time against the shop, at 1440px, 1024px and 390px, dark and light, every palette and the custom colours #ffff00, #00ffff and #111111, and Arabic (right to left). Each is delivered at **TOTAL 0**.
 
 <!-- TESTS:START -->
-Not released yet. Before the first upload: `scripts/release.sh` step 5b (the production bundle through the live shop's own HTML). After the pin: the full suite on the live domain (`scripts/run-checks.sh https://launchwell.selldone.shop <logs>`, or the fast runner with `scripts/fast-checks.config.mjs`) and the guest checkout walk (`scripts/checkout-walk.mjs`).
+Live on https://launchwell.selldone.shop; the releases and what each one changed are in `LAYOUT.md`. Before every upload: `scripts/release.sh` step 5b (the production bundle through the live shop's own HTML). After the pin: the full suite on the live domain (`scripts/run-checks.sh https://launchwell.selldone.shop <logs>`, or the fast runner with `scripts/fast-checks.config.mjs`) and the guest checkout walk (`scripts/checkout-walk.mjs`).
 <!-- TESTS:END -->
 
 ## Photos

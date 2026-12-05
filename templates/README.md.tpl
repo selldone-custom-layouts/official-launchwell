@@ -42,7 +42,7 @@
 
 It runs on **[{{domain}}](https://{{domain}})**, one domain of the Selldone shop {{shop}} (Selldone lets each domain of a shop carry its own Layout; the shop's default and its other domains keep theirs).
 
-Everything is read live from the shop: its title (drawn as the wordmark), collections, products, prices and savings, delivery ways with their days, fees and time windows, the pickup point and its hours, the way to pay, the articles. Nothing about {{shop}} is written in the code, so another shop that imports the Layout gets its own data. Selldone's own bag, checkout, payments and orders keep working underneath.
+Everything is read live from the shop: its title (drawn as the wordmark), its service areas (collections), its services (SERVICE products) with their prices, savings and open slots, the shop FAQ, the ways to pay and the articles (case studies). A cart that holds only services skips the address, the map and delivery. Nothing about {{shop}} is written in the code, so another shop that imports the Layout gets its own data. Selldone's own bag, checkout, payments and orders keep working underneath.
 
 ## The home
 
@@ -59,14 +59,14 @@ A section the shop has no data for hides itself; tint bands alternate with white
 | ![A product on desktop](docs/screenshots/desktop-product.jpg) | ![A product on a phone](docs/screenshots/phone-product.jpg) |
 | ![The {{basket}} on desktop](docs/screenshots/desktop-cart.jpg) | ![The {{basket}} on a phone](docs/screenshots/phone-cart.jpg) |
 
-Take them from the live shop once it is pinned: `node --use-system-ca scripts/doc-shots.cjs` (through `new-shop-kits/pw-lock.sh`).
+Taken from the live shop; retake them with `node --use-system-ca scripts/doc-shots.cjs` (through `new-shop-kits/pw-lock.sh`).
 
 ## Tests
 
 Every check runs one browser at a time against the shop, at 1440px, 1024px and 390px, dark and light, every palette and the custom colours #ffff00, #00ffff and #111111, and Arabic (right to left). Each is delivered at **TOTAL 0**.
 
 <!-- TESTS:START -->
-Not released yet. Before the first upload: `scripts/release.sh` step 5b (the production bundle through the live shop's own HTML). After the pin: the full suite on the live domain (`scripts/run-checks.sh https://{{domain}} <logs>`, or the fast runner with `scripts/fast-checks.config.mjs`) and the guest checkout walk (`scripts/checkout-walk.mjs`).
+Live on https://{{domain}}; the releases and what each one changed are in `LAYOUT.md`. Before every upload: `scripts/release.sh` step 5b (the production bundle through the live shop's own HTML). After the pin: the full suite on the live domain (`scripts/run-checks.sh https://{{domain}} <logs>`, or the fast runner with `scripts/fast-checks.config.mjs`) and the guest checkout walk (`scripts/checkout-walk.mjs`).
 <!-- TESTS:END -->
 
 ## Photos

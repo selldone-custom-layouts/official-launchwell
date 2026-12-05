@@ -26,5 +26,5 @@
   ],
   "package": "webino-launchwell-leads",
   "base": "selldone/storefront",
-  "status": "draft"
+  "status": "live"
 }

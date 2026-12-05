@@ -359,5 +359,6 @@
       "ly.rd.qCod": "Pay after kickoff",
       "ly.rd.fMessagePh": "A question about a service, a package, or a project you have in mind…"
     }
-  }
+  },
+  "status": "live"
 }
